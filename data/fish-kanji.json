@@ -2,126 +2,251 @@
   {
     "kanji": "鰯",
     "hiragana": "いわし",
-    "katakana": "イワシ"
+    "katakana": "イワシ",
+    "tsukuri": "弱",
+    "tsukuriReadings": [
+      "よわい",
+      "じゃく"
+    ]
   },
   {
     "kanji": "鮪",
     "hiragana": "まぐろ",
-    "katakana": "マグロ"
+    "katakana": "マグロ",
+    "tsukuri": "有",
+    "tsukuriReadings": [
+      "ある",
+      "ゆう",
+      "う"
+    ]
   },
   {
     "kanji": "鯖",
     "hiragana": "さば",
-    "katakana": "サバ"
+    "katakana": "サバ",
+    "tsukuri": "青",
+    "tsukuriReadings": [
+      "あお",
+      "せい",
+      "しょう"
+    ]
   },
   {
     "kanji": "鮭",
     "hiragana": "さけ",
-    "katakana": "サケ"
+    "katakana": "サケ",
+    "tsukuri": "圭",
+    "tsukuriReadings": [
+      "けい"
+    ]
   },
   {
     "kanji": "鯵",
     "hiragana": "あじ",
-    "katakana": "アジ"
+    "katakana": "アジ",
+    "tsukuri": "参",
+    "tsukuriReadings": [
+      "さん",
+      "しん"
+    ]
   },
   {
     "kanji": "鰆",
     "hiragana": "さわら",
-    "katakana": "サワラ"
+    "katakana": "サワラ",
+    "tsukuri": "春",
+    "tsukuriReadings": [
+      "はる",
+      "しゅん"
+    ]
   },
   {
     "kanji": "鯛",
     "hiragana": "たい",
-    "katakana": "タイ"
+    "katakana": "タイ",
+    "tsukuri": "周",
+    "tsukuriReadings": [
+      "まわり",
+      "しゅう"
+    ]
   },
   {
     "kanji": "鰹",
     "hiragana": "かつお",
-    "katakana": "カツオ"
+    "katakana": "カツオ",
+    "tsukuri": "堅",
+    "tsukuriReadings": [
+      "かたい",
+      "けん"
+    ]
   },
   {
     "kanji": "鱈",
     "hiragana": "たら",
-    "katakana": "タラ"
+    "katakana": "タラ",
+    "tsukuri": "雪",
+    "tsukuriReadings": [
+      "ゆき",
+      "せつ"
+    ]
   },
   {
     "kanji": "鮎",
     "hiragana": "あゆ",
-    "katakana": "アユ"
+    "katakana": "アユ",
+    "tsukuri": "占",
+    "tsukuriReadings": [
+      "うらなう",
+      "せん"
+    ]
   },
   {
     "kanji": "鯉",
     "hiragana": "こい",
-    "katakana": "コイ"
+    "katakana": "コイ",
+    "tsukuri": "里",
+    "tsukuriReadings": [
+      "さと",
+      "り"
+    ]
   },
   {
     "kanji": "鮒",
     "hiragana": "ふな",
-    "katakana": "フナ"
+    "katakana": "フナ",
+    "tsukuri": "付",
+    "tsukuriReadings": [
+      "つく",
+      "ふ"
+    ]
   },
   {
     "kanji": "鰻",
     "hiragana": "うなぎ",
-    "katakana": "ウナギ"
+    "katakana": "ウナギ",
+    "tsukuri": "曼",
+    "tsukuriReadings": [
+      "まん"
+    ]
   },
   {
     "kanji": "鰤",
     "hiragana": "ぶり",
-    "katakana": "ブリ"
+    "katakana": "ブリ",
+    "tsukuri": "師",
+    "tsukuriReadings": [
+      "し"
+    ]
   },
   {
     "kanji": "鱧",
     "hiragana": "はも",
-    "katakana": "ハモ"
+    "katakana": "ハモ",
+    "tsukuri": "豊",
+    "tsukuriReadings": [
+      "ゆたか",
+      "ほう"
+    ]
   },
   {
     "kanji": "鯰",
     "hiragana": "なまず",
-    "katakana": "ナマズ"
+    "katakana": "ナマズ",
+    "tsukuri": "念",
+    "tsukuriReadings": [
+      "ねん"
+    ]
   },
   {
     "kanji": "鯨",
     "hiragana": "くじら",
-    "katakana": "クジラ"
+    "katakana": "クジラ",
+    "tsukuri": "京",
+    "tsukuriReadings": [
+      "きょう",
+      "けい"
+    ]
   },
   {
     "kanji": "鯱",
     "hiragana": "しゃちほこ",
-    "katakana": "シャチホコ"
+    "katakana": "シャチホコ",
+    "tsukuri": "虎",
+    "tsukuriReadings": [
+      "とら",
+      "こ"
+    ]
   },
   {
     "kanji": "鰐",
     "hiragana": "わに",
-    "katakana": "ワニ"
+    "katakana": "ワニ",
+    "tsukuri": "咢",
+    "tsukuriReadings": [
+      "がく"
+    ]
   },
   {
     "kanji": "鮫",
     "hiragana": "さめ",
-    "katakana": "サメ"
+    "katakana": "サメ",
+    "tsukuri": "交",
+    "tsukuriReadings": [
+      "まじわる",
+      "こう"
+    ]
   },
   {
     "kanji": "鱝",
     "hiragana": "えい",
-    "katakana": "エイ"
+    "katakana": "エイ",
+    "tsukuri": "發",
+    "tsukuriReadings": [
+      "はつ",
+      "ほつ"
+    ]
   },
   {
     "kanji": "鰰",
     "hiragana": "はたはた",
-    "katakana": "ハタハタ"
+    "katakana": "ハタハタ",
+    "tsukuri": "神",
+    "tsukuriReadings": [
+      "かみ",
+      "しん",
+      "じん"
+    ]
   },
   {
     "kanji": "鱚",
     "hiragana": "きす",
-    "katakana": "キス"
+    "katakana": "キス",
+    "tsukuri": "喜",
+    "tsukuriReadings": [
+      "よろこぶ",
+      "き"
+    ]
   },
   {
     "kanji": "鰈",
     "hiragana": "かれい",
-    "katakana": "カレイ"
+    "katakana": "カレイ",
+    "tsukuri": "葉",
+    "tsukuriReadings": [
+      "は",
+      "よう"
+    ]
   },
   {
     "kanji": "鮃",
     "hiragana": "ひらめ",
-    "katakana": "ヒラメ"
+    "katakana": "ヒラメ",
+    "tsukuri": "平",
+    "tsukuriReadings": [
+      "たいら",
+      "ひら",
+      "へい",
+      "びょう"
+    ]
   }
 ]
