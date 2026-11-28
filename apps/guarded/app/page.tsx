@@ -7,7 +7,7 @@ export default function Home() {
       <header className="mb-8">
         <h1 className="text-2xl font-bold tracking-tight">魚へん漢字検索</h1>
         <p className="mt-2 text-sm text-slate-600">
-          漢字・ひらがな・カタカナで検索できます。
+          右側のパーツ（つくり）から魚へん漢字を逆引きできます。
         </p>
       </header>
       <FishKanjiSearch items={fishKanjiList} />
