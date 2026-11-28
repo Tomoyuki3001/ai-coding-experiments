@@ -7,7 +7,8 @@ const elements = {
   empty: document.querySelector('#empty'),
 };
 
-let fishKanji = [];
+const dataUrl = new URL('../../data/fish-kanji.json', document.baseURI);
+let entries = [];
 
 function toHiragana(value) {
   return value.replace(/[\u30a1-\u30f6]/g, (char) =>
@@ -19,40 +20,52 @@ function normalize(value) {
   return toHiragana(value.trim().toLowerCase());
 }
 
-function matches(item, query) {
+function matches(entry, query) {
   if (!query) return true;
-  return [item.kanji, item.hiragana, item.katakana].some((field) =>
-    normalize(field).includes(query)
-  );
+  const clues = [entry.tsukuri, ...(entry.tsukuriReadings ?? [])];
+  return clues.some((clue) => normalize(clue).includes(query));
 }
 
-function createCard(item) {
+function createCard(entry) {
   const card = document.createElement('li');
   card.className = 'card';
 
-  const kanji = document.createElement('div');
-  kanji.className = 'card-kanji';
-  kanji.textContent = item.kanji;
+  const composition = document.createElement('div');
+  composition.className = 'composition';
+  const left = document.createElement('span');
+  left.className = 'piece left';
+  left.textContent = '魚';
+  const plus = document.createElement('span');
+  plus.className = 'plus';
+  plus.textContent = '+';
+  const part = document.createElement('span');
+  part.className = 'piece part';
+  part.textContent = entry.tsukuri;
+  composition.append(left, plus, part);
 
-  const readings = document.createElement('div');
-  readings.className = 'card-readings';
+  const clue = document.createElement('p');
+  clue.className = 'clue';
+  clue.textContent = (entry.tsukuriReadings ?? []).join(' / ');
 
-  const hiragana = document.createElement('span');
-  hiragana.className = 'reading reading-hira';
-  hiragana.textContent = item.hiragana;
+  const kanji = document.createElement('p');
+  kanji.className = 'kanji';
+  kanji.textContent = entry.kanji;
 
-  const katakana = document.createElement('span');
-  katakana.className = 'reading reading-kata';
-  katakana.textContent = item.katakana;
+  const reading = document.createElement('p');
+  reading.className = 'reading';
+  reading.textContent = entry.hiragana;
 
-  readings.append(hiragana, katakana);
-  card.append(kanji, readings);
+  const katakana = document.createElement('p');
+  katakana.className = 'katakana';
+  katakana.textContent = entry.katakana;
+
+  card.append(composition, clue, kanji, reading, katakana);
   return card;
 }
 
 function render() {
   const query = normalize(elements.search.value);
-  const found = fishKanji.filter((item) => matches(item, query));
+  const found = entries.filter((entry) => matches(entry, query));
 
   elements.results.replaceChildren(...found.map(createCard));
   elements.count.textContent = `${found.length}件`;
@@ -60,12 +73,12 @@ function render() {
   elements.clear.hidden = elements.search.value.length === 0;
 }
 
-async function loadData() {
+async function load() {
   try {
-    const response = await fetch('../../data/fish-kanji.json');
+    const response = await fetch(dataUrl);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    fishKanji = await response.json();
+    entries = await response.json();
     elements.status.textContent = '';
     elements.search.disabled = false;
     render();
@@ -83,4 +96,4 @@ elements.clear.addEventListener('click', () => {
   render();
 });
 
-loadData();
+load();

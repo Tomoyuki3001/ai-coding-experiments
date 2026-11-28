@@ -3,19 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>魚へん漢字検索</title>
+    <title>つくりから引く 魚へん漢字</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <main class="container">
       <header class="hero">
-        <p class="eyebrow">FISH KANJI FINDER</p>
-        <h1>魚へんの漢字を調べる</h1>
-        <p class="lead">漢字・ひらがな・カタカナで読み方を検索できます。</p>
+        <p class="eyebrow">TSUKURI SEARCH</p>
+        <h1>つくりから引く 魚へん漢字</h1>
+        <p class="lead">
+          読めない漢字の右側のパーツ（つくり）を手がかりに、読み方を調べます。
+        </p>
       </header>
 
       <section class="search-panel" aria-labelledby="search-label">
-        <label id="search-label" class="search-label" for="search">検索</label>
+        <label id="search-label" class="search-label" for="search">つくりを入力</label>
         <div class="search-box">
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
@@ -24,12 +26,13 @@
           <input
             id="search"
             type="search"
-            placeholder="例：鰯 / いわし / イワシ"
+            placeholder="例：弱 / よわい / ジャク"
             autocomplete="off"
             disabled
           />
           <button id="clear" type="button" hidden>クリア</button>
         </div>
+        <p class="hint">つくりの漢字・読み（ひらがな／カタカナ）で検索できます。</p>
         <p id="status" class="status" role="status" aria-live="polite">読み込み中...</p>
       </section>
 
@@ -39,10 +42,12 @@
           <span id="count" class="count"></span>
         </div>
         <ul id="results" class="results"></ul>
-        <p id="empty" class="empty" hidden>該当する漢字が見つかりませんでした。</p>
+        <p id="empty" class="empty" hidden>
+          該当するつくりがありません。漢字・ひらがな・カタカナの表記を確認してください。
+        </p>
       </section>
     </main>
 
-    <script src="./app.js"></script>
+    <script type="module" src="./main.js"></script>
   </body>
 </html>

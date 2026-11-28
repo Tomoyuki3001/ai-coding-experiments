@@ -4,7 +4,7 @@
   --ink: #16324a;
   --muted: #667f90;
   --accent: #0f7f8c;
-  --accent-dark: #0a5f6b;
+  --accent-soft: #e8f4f6;
   --line: #dbe7ee;
   --shadow: 0 8px 24px rgba(22, 50, 74, 0.07);
 }
@@ -22,7 +22,7 @@ body {
 }
 
 .container {
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
   padding: 48px 20px 72px;
 }
@@ -109,20 +109,26 @@ h1 {
   padding: 6px 10px;
   border: 0;
   border-radius: 6px;
-  background: #eaf2f6;
-  color: var(--accent-dark);
+  background: var(--accent-soft);
+  color: var(--accent);
   font: inherit;
   font-size: 0.8rem;
   cursor: pointer;
 }
 
 #clear:hover {
-  background: #dcebf1;
+  background: #d6ebef;
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .status {
   min-height: 1.4em;
-  margin: 10px 0 0;
+  margin: 4px 0 0;
   color: var(--muted);
   font-size: 0.85rem;
 }
@@ -148,14 +154,14 @@ h1 {
 }
 
 .count {
-  color: var(--accent-dark);
+  color: var(--accent);
   font-size: 0.9rem;
   font-weight: 700;
 }
 
 .results {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 14px;
   margin: 0;
   padding: 0;
@@ -163,7 +169,10 @@ h1 {
 }
 
 .card {
-  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 14px 16px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -177,28 +186,69 @@ h1 {
   border-color: var(--accent);
 }
 
-.card-kanji {
+.composition {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.piece {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 4px;
+  border-radius: 7px;
+}
+
+.piece.left {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.piece.part {
+  background: #f4f0e4;
+  color: #8a6a2f;
+}
+
+.plus {
+  color: #a7b9c5;
+}
+
+.clue {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.kanji {
+  margin: 10px 0 0;
   font-size: 2.6rem;
   line-height: 1.2;
   font-weight: 600;
 }
 
-.card-readings {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 8px;
+.reading {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
-.reading-hira {
-  color: var(--ink);
-  font-size: 1rem;
-}
-
-.reading-kata {
+.katakana {
+  margin: 0;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.06em;
+}
+
+.note {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.7rem;
 }
 
 .empty {
@@ -219,7 +269,7 @@ h1 {
   }
 
   .results {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 10px;
   }
 }

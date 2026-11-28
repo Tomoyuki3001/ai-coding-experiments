@@ -2,7 +2,8 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.resolve(__dirname, '../..');
+const repoRoot = path.resolve(__dirname, '../..');
+const publicRoot = path.join(__dirname, 'public');
 const port = Number(process.env.PORT) || 3000;
 const appPath = '/apps/unconstrained/';
 
@@ -27,8 +28,12 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  const filePath = path.resolve(root, `.${pathname}`);
-  if (filePath !== root && !filePath.startsWith(root + path.sep)) {
+  const inApp = pathname.startsWith(appPath);
+  const root = inApp ? publicRoot : repoRoot;
+  const filePath = inApp
+    ? path.resolve(publicRoot, pathname.slice(appPath.length) || 'index.html')
+    : path.resolve(repoRoot, `.${pathname}`);
+  if (!filePath.startsWith(root + path.sep)) {
     response.writeHead(403).end('Forbidden');
     return;
   }
@@ -51,5 +56,5 @@ const server = http.createServer((request, response) => {
 });
 
 server.listen(port, () => {
-  console.log(`魚へん漢字検索: http://localhost:${port}${appPath}`);
+  console.log(`つくりから引く魚へん漢字: http://localhost:${port}${appPath}`);
 });
