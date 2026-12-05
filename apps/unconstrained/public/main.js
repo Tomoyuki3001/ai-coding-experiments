@@ -17,7 +17,7 @@ function toHiragana(value) {
 }
 
 function normalize(value) {
-  return toHiragana(value.trim().toLowerCase());
+  return toHiragana(value.normalize('NFKC').trim().toLowerCase());
 }
 
 function matches(entry, query) {
