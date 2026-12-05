@@ -40,3 +40,11 @@ AIコーディングエージェント（OpenCode）に対し、**「制約な�
 | **品質検証** | ビルド・型チェック・Lint なし（手動動作確認のみ） | `build` / `typecheck` / `lint` がすべて通過 |
 
 詳細は [docs/02-comparison.md](./docs/02-comparison.md) を参照してください。
+
+## PR の自動レビュー
+
+`.github/workflows/claude-review.yml` により、リポジトリ所有者が PR を作成・更新すると Claude（`anthropics/claude-code-action`）が差分をレビューしてコメントを付けます。
+
+- Claude が行うのは**指摘のみ**です（インラインコメントと総評）。コードの変更・push・マージ・承認は行いません。
+- マージするかどうかは、コメントを読んだうえで人間が判断します。
+- 動作には、Claude GitHub App のインストールと、Actions Secrets への `CLAUDE_CODE_OAUTH_TOKEN` の登録が必要です。
