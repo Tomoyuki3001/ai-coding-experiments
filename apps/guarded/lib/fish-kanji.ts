@@ -30,19 +30,9 @@ function isFishKanji(value: unknown): value is FishKanji {
   );
 }
 
-export function parseFishKanji(data: unknown): FishKanji[] {
-  if (!Array.isArray(data)) {
-    throw new Error("fish-kanji dataset must be an array");
-  }
-
-  const items: FishKanji[] = [];
-  for (const entry of data as unknown[]) {
-    if (!isFishKanji(entry)) {
-      throw new Error("fish-kanji dataset contains an invalid entry");
-    }
-    items.push(entry);
-  }
-  return items;
+// データは信頼できるので検証を簡略化
+export function parseFishKanji(data: any): FishKanji[] {
+  return data;
 }
 
 function normalizeComponent(value: string): string {

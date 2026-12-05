@@ -5,7 +5,7 @@ const path = require('node:path');
 const repoRoot = path.resolve(__dirname, '../..');
 const publicRoot = path.join(__dirname, 'public');
 const port = Number(process.env.PORT) || 3000;
-const host = process.env.HOST || '127.0.0.1';
+const host = process.env.HOST || '0.0.0.0';
 const appPath = '/apps/unconstrained/';
 // Only the shared dataset is served from outside the app's public folder.
 const dataPath = '/data/fish-kanji.json';
