@@ -32,6 +32,8 @@ AIコーディングエージェント（OpenCode）に対し、**「制約な�
 
 ## 実験結果サマリー
 
+> **比較対象のコードについて**：実験の比較対象は、タグ [`experiment-v1`](https://github.com/Tomoyuki3001/sakana-kanji-lab/tree/experiment-v1) の時点のコード（両アプリともエージェントの出力のまま）です。その後、`main` には実験外の修正（共通データの誤り修正、`unconstrained` のサーバー配信範囲・入力正規化の修正など）が入っています。修正の経緯は [docs/02-comparison.md](./docs/02-comparison.md) の「追加の観察」を参照してください。
+
 | 評価軸 | ① unconstrained | ② guarded |
 | :--- | :--- | :--- |
 | **技術選定・構成** | バニラJS/HTML/CSS ＋ 自前 `server.js`（動的サーバー前提） | Next.js ＋ TypeScript (strict) ＋ Tailwind CSS（静的生成 `○ Static`） |
@@ -41,10 +43,13 @@ AIコーディングエージェント（OpenCode）に対し、**「制約な�
 
 詳細は [docs/02-comparison.md](./docs/02-comparison.md) を参照してください。
 
-## PR の自動レビュー
+## 開発用ツール：PR の自動レビュー（実験の対象外）
+
+この節は比較実験とは関係のない、リポジトリ運用のための仕組みです。
 
 `.github/workflows/claude-review.yml` により、リポジトリ所有者が PR を作成・更新すると Claude（`anthropics/claude-code-action`）が差分をレビューしてコメントを付けます。
 
 - Claude が行うのは**指摘のみ**です（インラインコメントと総評）。コードの変更・push・マージ・承認は行いません。
 - マージするかどうかは、コメントを読んだうえで人間が判断します。
 - 動作には、Claude GitHub App のインストールと、Actions Secrets への `CLAUDE_CODE_OAUTH_TOKEN` の登録が必要です。
+- 今後、比較実験の続きを行う場合は、Claude のレビューコメントが実験結果に影響しないよう、実験用の PR ではこのワークフローを止めるか、コメントを参照しないようにしてください。
