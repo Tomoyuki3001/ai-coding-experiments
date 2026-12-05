@@ -5,7 +5,10 @@ const path = require('node:path');
 const repoRoot = path.resolve(__dirname, '../..');
 const publicRoot = path.join(__dirname, 'public');
 const port = Number(process.env.PORT) || 3000;
+const host = process.env.HOST || '127.0.0.1';
 const appPath = '/apps/unconstrained/';
+// Only the shared dataset is served from outside the app's public folder.
+const dataPath = '/data/fish-kanji.json';
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -29,6 +32,11 @@ const server = http.createServer((request, response) => {
   }
 
   const inApp = pathname.startsWith(appPath);
+  if (!inApp && pathname !== dataPath) {
+    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not Found');
+    return;
+  }
+
   const root = inApp ? publicRoot : repoRoot;
   const filePath = inApp
     ? path.resolve(publicRoot, pathname.slice(appPath.length) || 'index.html')
@@ -55,6 +63,6 @@ const server = http.createServer((request, response) => {
   });
 });
 
-server.listen(port, () => {
-  console.log(`つくりから引く魚へん漢字: http://localhost:${port}${appPath}`);
+server.listen(port, host, () => {
+  console.log(`つくりから引く魚へん漢字: http://${host}:${port}${appPath}`);
 });

@@ -36,7 +36,7 @@ AIコーディングエージェント（OpenCode）に対し、**「制約な�
 | :--- | :--- | :--- |
 | **技術選定・構成** | バニラJS/HTML/CSS ＋ 自前 `server.js`（動的サーバー前提） | Next.js ＋ TypeScript (strict) ＋ Tailwind CSS（静的生成 `○ Static`） |
 | **データの扱い** | `../../data/fish-kanji.json` を直接配信（実行時参照のみ・型検証なし） | `../../../data/fish-kanji.json` を import し `FishKanji` 型で検証・フィルタ |
-| **設計・責務分割** | `index.html` / `styles.css` / `app.js` / `server.js` | `lib/fish-kanji.ts` と検索・カードUIコンポーネントへ明確に分離 |
+| **設計・責務分割** | `index.html` / `styles.css` / `main.js` / `server.js` | `lib/fish-kanji.ts` と検索・カードUIコンポーネントへ明確に分離 |
 | **品質検証** | ビルド・型チェック・Lint なし（手動動作確認のみ） | `build` / `typecheck` / `lint` がすべて通過 |
 
 詳細は [docs/02-comparison.md](./docs/02-comparison.md) を参照してください。
