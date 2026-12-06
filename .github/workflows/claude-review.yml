@@ -54,8 +54,8 @@ jobs:
 
             ## このリポジトリで特に見る点
             - バグ・エラー処理の漏れ・セキュリティ上の問題
-            - `data/fish-kanji.json` の変更：漢字・読み・つくり（右側の部品）とその読みが正しいか
-            - `apps/guarded` の変更：`apps/guarded/AGENTS.md` のルール（スコープ、TypeScript strict、any 禁止、データの複製禁止など）に反していないか
+            - `experiments/01-fish-kanji/data/fish-kanji.json` の変更：漢字・読み・つくり（右側の部品）とその読みが正しいか
+            - `experiments/01-fish-kanji/apps/guarded` の変更：同じフォルダの `AGENTS.md` のルール（スコープ、TypeScript strict、any 禁止、データの複製禁止など）に反していないか
             - README や docs の記述と実装が食い違っていないか
           claude_args: |
             --permission-mode default
