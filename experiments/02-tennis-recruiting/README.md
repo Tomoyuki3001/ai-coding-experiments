@@ -11,7 +11,8 @@ experiments/02-tennis-recruiting/
 │   ├── 01-requirements.md        # 要件定義（A・B に渡す）
 │   └── 02-experiment-design.md   # 実験設計（人間用。エージェントには渡さない）
 └── guardrails/
-    └── CLAUDE.md                 # 共通ガードレール（A・B・C の作業場所に置く）
+    ├── CLAUDE.md                 # 共通ガードレール（A・B・C の作業場所に置く）
+    └── settings.json             # 権限の設定（A・B・C の作業場所に .claude/settings.json として置く）
 ```
 
 アプリ（`apps/`）は、各作業場所で完成したものを後から取り込みます。
@@ -23,13 +24,14 @@ experiments/02-tennis-recruiting/
 | `docs/01-requirements.md` | ✓ | ✓ | – | ✓ |
 | `docs/02-experiment-design.md` | – | – | – | ✓ |
 | `guardrails/CLAUDE.md` | ✓ | ✓ | ✓ | ✓ |
+| `guardrails/settings.json` | ✓ | ✓ | ✓ | ✓ |
 
 ## 現状と次の作業
 
-2026-12-06 時点で、要件定義、共通ガードレール、実験設計（評価の観点と採点のしかた、変更要求、作業場所の分け方、技術スタック、C に渡す一文）が決まっています。残りの未決事項は [02-experiment-design.md](./docs/02-experiment-design.md) を参照してください。
+2026-12-06 時点で、要件定義、共通ガードレール、実験設計（評価の観点と採点のしかた、変更要求、作業場所の分け方、技術スタック、C に渡す一文、権限モード）が決まっています。残りの未決事項は [02-experiment-design.md](./docs/02-experiment-design.md) を参照してください。
 
-1. B・C を全自動で動かすときの権限モードを決める
-2. 実験の準備をする（作業場所を3つ作る、このリポジトリを private にする、個人の `~/.claude/CLAUDE.md` を退避する、PR の自動レビューを止める）
+1. 実験の準備をする（作業場所を3つ作り CLAUDE.md・settings.json・要件ファイルを置く、このリポジトリを private にする、個人の `~/.claude/CLAUDE.md` を退避する、PR の自動レビューを止める）
+2. 作業場所ごとに開始前の確認をする（Claude Code の版が v2.1.314 以降か、モードが Auto か、作業ディレクトリの外のファイルを読ませて拒否されるか）。手順は [02-experiment-design.md](./docs/02-experiment-design.md) の「開始前の確認」を参照
 3. 作業を開始する
 
 ## 計画づくりを別のセッションで続ける場合
