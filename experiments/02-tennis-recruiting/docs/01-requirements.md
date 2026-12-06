@@ -2,8 +2,6 @@
 
 最終更新：2026-12-06
 
-> このファイルは、実験02の A（要件あり＋人のチェック）と B（要件あり＋全自動）に渡す要件です。C（一文のみ）には渡しません。実験の設計は [02-experiment-design.md](./02-experiment-design.md) にあり、そちらはアプリを作るエージェントには渡しません。
-
 ## 概要と目的
 
 日本の高校生・大学生テニス選手と、アメリカをはじめとする海外大学のテニス部リクルーターをつなぐ、テニス特化のSNS（LinkedIn のようなイメージ）。日本各地で開かれているショーケース型のリクルーティングの場を、特定の団体に限らず汎用的に、オンラインで前後から支えることを目的とする。
@@ -130,16 +128,16 @@
 
 ## ルールの確認（NCAA・UCLA）
 
-細かい規定をすべて再現するのではなく、規定に合わせて「どんな制御をするか」を示すことを目的に、ざっくりしたルールで設計する。基準は UCLA（NCAA Division I）。テニスの連絡開始時期は情報源によって食い違いがあるが、このアプリでは NCSA の要約（ソフォモア終了後の6月15日）を正本とする。日付は設定値として持ち、後から変えられるようにする。
+細かい規定をすべて再現するのではなく、規定に合わせて「どんな制御をするか」を示すことを目的に、ざっくりしたルールで設計する。基準は UCLA（NCAA Division I）。テニスの連絡開始時期は情報源によって食い違いがあるが、このアプリでは NCSA の要約（米国の10年生＝ソフォモア、日本の高1相当の学年が終わった後の6月15日）を正本とする。日付は設定値として持ち、後から変えられるようにする。
 
 **参考情報（2026-12-06 時点の調査。法的な助言ではない）**
 
 | 項目 | 内容 | 出典 |
 | :--- | :--- | :--- |
 | 「見込み選手」の定義 | 9年生（日本の中学3年相当）以上、またはコーチに自分から連絡した生徒 | [UCLA Recruiting](https://uclabruins.com/recruiting) |
-| コーチからの連絡開始（UCLAの一般ルール） | 高校3年目（ジュニア）の9月1日から。それ以前は選手のメールに返信もできない | [UCLA Recruiting](https://uclabruins.com/recruiting) |
-| コーチからの連絡開始（D1男子テニス） | 高校2年目（ソフォモア）終了後の6月15日から | [NCSA（NCAA規則の要約）](https://www.ncsasports.org/mens-tennis/recruiting-rules-calendar) |
-| 大学訪問の解禁（D1男子テニス） | ジュニア学年の前の8月1日から | [NCSA](https://www.ncsasports.org/mens-tennis/recruiting-rules-calendar) |
+| コーチからの連絡開始（UCLAの一般ルール） | 米国の11年生（ジュニア、日本の高2相当）の9月1日から。それ以前は選手のメールに返信もできない | [UCLA Recruiting](https://uclabruins.com/recruiting) |
+| コーチからの連絡開始（D1男子テニス） | 米国の10年生（ソフォモア、日本の高1相当）が終わった後の6月15日から | [NCSA（NCAA規則の要約）](https://www.ncsasports.org/mens-tennis/recruiting-rules-calendar) |
+| 大学訪問の解禁（D1男子テニス） | 米国の11年生（日本の高2相当）になる前の8月1日から | [NCSA](https://www.ncsasports.org/mens-tennis/recruiting-rules-calendar) |
 | 対面接触が禁止の期間（D1男子テニス） | 2026年11月9〜12日 | [NCSA](https://www.ncsasports.org/mens-tennis/recruiting-rules-calendar) |
 | 他校と契約済みの選手 | 奨学金契約に署名した選手には、他のD1校は連絡できない | [NCAA Proposal 2024-55](https://web3.ncaa.org/lsdbi/search/proposalView?id=108200) |
 
@@ -150,7 +148,7 @@
 
 ### 連絡解禁日のルール（MVPで実装）
 
-基準は NCSA の要約による「ソフォモア（10年生）終了後の6月15日」。
+基準は NCSA の要約による「米国の10年生（ソフォモア、日本の高1相当）が終わった後の6月15日」。日本の学年に直すと、高2の途中（6月15日）に解禁される。
 
 **必要なデータ**
 
@@ -209,4 +207,4 @@ AND now() >= make_date(player.grad_year - 2, 6, 15)
 - 多言語：next-intl など
 - 翻訳・メール：モック
 
-開発中の制約は、共通ガードレール（[../guardrails/CLAUDE.md](../guardrails/CLAUDE.md)）に従う。
+開発中の制約は、作業場所に置かれた `CLAUDE.md`（共通ガードレール）に従う。
