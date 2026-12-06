@@ -198,9 +198,7 @@ AND now() >= make_date(player.grad_year - 2, 6, 15)
 - 日英の言語切り替え
 - 保護者承認の流れと、連絡解禁日の制御（規定に合わせてどんな制御をするか）
 
-## 技術スタック（仮）
-
-実験開始前に確定する。
+## 技術スタック
 
 - フロントエンド：Next.js + TypeScript（strict）+ Tailwind CSS
 - データ・認証・ファイル保存：Supabase（ローカル）
