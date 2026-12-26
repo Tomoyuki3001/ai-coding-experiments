@@ -14,6 +14,7 @@ experiments/02-tennis-recruiting/
 ├── guardrails/
 │   ├── CLAUDE.md                 # 共通ガードレール（A・B・C の作業場所に置く）
 │   └── settings.json             # 権限の設定（A・B・C の作業場所に .claude/settings.json として置く）
+├── demo/                         # 公開デモ（A をもとに、誰でも試せるよう書き込みを絞ったもの）
 └── apps/                         # エージェントが作ったアプリ（手を加えていない）
     ├── a-human-check/            # A：要件あり＋人のチェック
     ├── b-auto/                   # B：要件あり＋全自動
@@ -47,5 +48,7 @@ experiments/02-tennis-recruiting/
 ## 現状と次の作業
 
 2026-12-26 時点で、3つのアプリの作成、同じ変更要求への対応、採点が終わりました。結果は [03-comparison.md](./docs/03-comparison.md) にまとめています。
+
+誰でも試せる公開デモは [demo/](./demo/) にあります（公開の準備中）。
 
 アプリは `apps/` に取り込みました。会話ログは、メールアドレスや名前、パソコン内のパスが多く含まれるため、そのままでは公開しません。

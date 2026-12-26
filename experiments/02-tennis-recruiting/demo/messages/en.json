@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "title": "Japan–US Tennis Recruiting Network",
+    "description": "A portfolio SNS connecting Japanese junior tennis players with U.S. college recruiters",
+    "banner": "Public demo with fictional data. Accounts are shared, so other visitors may be using them too.",
+    "footer": "All universities, people and events are fictional. Translation is mocked. The contact rule is simplified and is not compliance advice."
+  },
+  "nav": {
+    "brand": "Court Bridge",
+    "home": "Home",
+    "universities": "Universities",
+    "events": "Events",
+    "messages": "Messages",
+    "search": "Search players",
+    "watchlist": "Watchlist",
+    "guardian": "Guardian",
+    "logout": "Log out",
+    "role": {
+      "player": "Player",
+      "guardian": "Guardian",
+      "recruiter": "Recruiter",
+      "admin": "Admin"
+    },
+    "tryDemo": "Try the demo"
+  },
+  "status": {
+    "draft": "Not submitted",
+    "pending_guardian": "Waiting for guardian",
+    "under_review": "Under review",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "errors": {
+    "sign_in_failed": "Could not start the demo. Please try again in a moment.",
+    "not_allowed": "This isn't allowed by the app's rules or in the public demo.",
+    "unknown": "Something went wrong. Please try again."
+  },
+  "top": {
+    "headline": "Connecting Japanese tennis players with U.S. colleges.",
+    "lead": "Recruiters discover players before visiting Japan, and players can showcase their own future. Minor protection and NCAA contact rules are enforced by design.",
+    "goHome": "Go to home",
+    "features": {
+      "recruiters": {
+        "title": "Search by criteria",
+        "body": "Filter by graduation year, UTR, handedness, play style and English scores, and save players to your watchlist."
+      },
+      "players": {
+        "title": "Showcase yourself",
+        "body": "Share results, videos, academics and English scores, and show which showcase events you will attend."
+      },
+      "safety": {
+        "title": "Built-in minor protection",
+        "body": "Guardian approval, verified-recruiter-only contact and grade-based contact dates are enforced in the database."
+      }
+    },
+    "tryDemo": "Try the demo",
+    "aboutTitle": "What is this?",
+    "aboutBody": "One of three apps that AI built in an experiment on how much the instructions matter. This one had a full requirements document and human checkpoints. For the public demo, sign-up, uploads, posts and free-text messages are turned off.",
+    "aboutLink": "Read the experiment and the code on GitHub"
+  },
+  "login": {
+    "title": "Choose who to be",
+    "sub": "No sign-up needed. Pick a role to see the app from that person's side.",
+    "submit": "Start",
+    "accounts": {
+      "coach": {
+        "name": "College coach (verified)",
+        "try": "Search players, then open Riko Inoue (class of 2029). You can't contact her until June 15, 2027. Class of 2027 players can be messaged."
+      },
+      "minor": {
+        "name": "Player, 16",
+        "try": "Write to a coach. You can write any time, but the coach can't reply until the contact date."
+      },
+      "guardian": {
+        "name": "Her guardian",
+        "try": "Read your child's conversations with coaches. You can only read, not write."
+      },
+      "adult": {
+        "name": "Player, 18",
+        "try": "Reply to a coach who can already contact you."
+      },
+      "unverified": {
+        "name": "College coach (not verified yet)",
+        "try": "You can search, but you can't message any player until your university affiliation is approved."
+      }
+    }
+  },
+  "guardian": {
+    "title": "Guardian dashboard",
+    "sub": "Check your child's review status and conversations with recruiters.",
+    "yourId": "Your ID",
+    "contactOpen": "Recruiter contact opens: {date}",
+    "conversations": "Conversations with recruiters",
+    "noConversations": "No conversations yet.",
+    "view": "View",
+    "digestTitle": "Guardian email digest",
+    "designOnly": "Design only",
+    "digestBody": "A weekly (or daily) summary and an instant alert when a new recruiter makes first contact are planned.",
+    "back": "Back to dashboard",
+    "conversationTitle": "Conversation (read-only)",
+    "readOnly": "Guardians can read but cannot send messages."
+  },
+  "messages": {
+    "empty": "No messages yet.",
+    "showOriginal": "Show original",
+    "title": "Messages",
+    "sub": "With automatic JA/EN translation (mock).",
+    "guardianVisible": "Your guardian can read your messages with recruiters.",
+    "contactRecruiter": "Contact a recruiter",
+    "start": "Start",
+    "playerCanAlways": "You can write any time. Recruiters can reply only after your contact date.",
+    "noConversations": "No conversations yet.",
+    "back": "All messages",
+    "playerBeforeOpen": "Recruiters can reply from {date}.",
+    "cannotSend": "You cannot send in this conversation now",
+    "translationNote": "The translation is a mock.",
+    "send": "Send",
+    "playerCommittedOther": "Because you have committed to another university, recruiters from this university can no longer send you new messages. You can still send messages.",
+    "choosePhrase": "Choose a message (preset in this demo)"
+  },
+  "contact": {
+    "title": "Contact",
+    "open": "Can contact",
+    "from": "Contact from {date}",
+    "needVerification": "After verification",
+    "openThread": "Open conversation",
+    "sendMessage": "Send a message",
+    "beforeOpenDate": "You can contact this player from {date}. Until then you can only save them to your watchlist.",
+    "notVerifiedLong": "You cannot message players until your university affiliation is approved.",
+    "minorNote": "This player is a minor. Their guardian can read your messages.",
+    "reason": {
+      "not_recruiter": "Recruiters only",
+      "player_not_approved": "Player not approved",
+      "blocked": "Blocked",
+      "committed": "Committed elsewhere",
+      "before_open_date": "Before contact date",
+      "recruiter_not_verified": "Not verified"
+    },
+    "committedLong": "This player has committed to another university, so you cannot send new messages. You can still read past messages."
+  },
+  "search": {
+    "title": "Search players",
+    "sub": "Only approved players are shown. Some fields may be hidden by the player's privacy settings.",
+    "notVerified": "Your affiliation is under review. You can search and save players, but messaging is available after approval.",
+    "gradYear": "Grad year",
+    "any": "Any",
+    "toeflMin": "TOEFL iBT min",
+    "event": "Attending event",
+    "sort": "Sort",
+    "sortUtr": "UTR (high to low)",
+    "sortGrad": "Graduation year",
+    "contactableOnly": "Contactable now only",
+    "submit": "Search",
+    "count": "{n} players",
+    "watched": "Saved"
+  },
+  "player": {
+    "handedness": "Plays",
+    "hand": {
+      "right": "Right-handed",
+      "left": "Left-handed"
+    },
+    "playStyle": "Play style",
+    "style": {
+      "aggressive_baseliner": "Aggressive baseliner",
+      "counter_puncher": "Counter puncher",
+      "all_court": "All-court",
+      "serve_and_volley": "Serve and volley"
+    },
+    "schoolLevel": "School level",
+    "level": {
+      "junior_high": "Junior high",
+      "high_school": "High school",
+      "university": "University"
+    },
+    "hidden": "Hidden",
+    "minor": "Minor",
+    "adult": "Adult",
+    "gradeN": "year {n}",
+    "gradYearValue": "HS class of {year}",
+    "schoolHidden": "School hidden",
+    "born": "born {year}",
+    "verified": "Verified",
+    "stats": "Tennis & academics",
+    "jta": "JTA ranking",
+    "eiken": "Eiken",
+    "results": "Results",
+    "videos": "Videos",
+    "watch": "Save to watchlist",
+    "unwatch": "Remove from watchlist",
+    "events": "Upcoming events",
+    "committedTo": "Committed ({university})"
+  },
+  "home": {
+    "title": "Home",
+    "sub": "Updates from people you follow",
+    "tab": {
+      "following": "Following",
+      "all": "All"
+    },
+    "empty": "No posts yet. Try the All tab or follow players and coaches.",
+    "newPlayers": "Newly approved players",
+    "toSearch": "Go to search",
+    "discover": "Discover",
+    "findUniversities": "Browse universities",
+    "findEvents": "Showcase events"
+  },
+  "social": {
+    "followers": "{n} followers",
+    "posts": "Posts"
+  },
+  "universities": {
+    "title": "Universities",
+    "sub": "Follow universities you are interested in.",
+    "division": "Division",
+    "all": "All",
+    "filter": "Filter",
+    "followingBadge": "Following",
+    "followers": "{n} players following",
+    "rosterNeeds": "Looking for:",
+    "coaches": "Coaches & recruiters",
+    "message": "Message",
+    "messageNote": "You can write any time. Coaches can reply only after your contact date."
+  },
+  "events": {
+    "title": "Showcase events",
+    "sub": "Events from any organizer are listed the same way. See participating players before you travel.",
+    "participants": "{n} players attending",
+    "organizer": "Organizer",
+    "back": "All events",
+    "participantList": "Attending players ({n})",
+    "recruiterNote": "Review attending players before your trip and mark them as interested. They also appear on your watchlist page.",
+    "interested": "Interested",
+    "joined": "Attending"
+  },
+  "watchlist": {
+    "title": "Watchlist",
+    "sub": "Players are not notified when you save them.",
+    "empty": "No saved players yet. Save players from search.",
+    "remove": "Remove",
+    "fromEvents": "Players marked interested at events",
+    "emptyEvents": "None yet."
+  }
+}

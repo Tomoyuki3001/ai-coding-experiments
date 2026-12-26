@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "title": "日米テニスリクルーティングSNS",
+    "description": "日本の学生テニス選手と米国大学のリクルーターをつなぐSNS（ポートフォリオ）",
+    "banner": "架空のデータの公開デモです。アカウントは共有なので、ほかの人も同時に使っていることがあります。",
+    "footer": "大学・人物・イベントはすべて架空です。翻訳はモックです。連絡のルールは簡略化したもので、規則の助言ではありません。"
+  },
+  "nav": {
+    "brand": "Court Bridge",
+    "home": "ホーム",
+    "universities": "大学",
+    "events": "イベント",
+    "messages": "メッセージ",
+    "search": "選手検索",
+    "watchlist": "ウォッチリスト",
+    "guardian": "見守り",
+    "logout": "ログアウト",
+    "role": {
+      "player": "選手",
+      "guardian": "保護者",
+      "recruiter": "リクルーター",
+      "admin": "管理者"
+    },
+    "tryDemo": "デモを試す"
+  },
+  "status": {
+    "draft": "書類未提出",
+    "pending_guardian": "保護者の対応待ち",
+    "under_review": "審査中",
+    "approved": "承認済み",
+    "rejected": "差し戻し"
+  },
+  "errors": {
+    "sign_in_failed": "デモを始められませんでした。少し待って、もう一度お試しください。",
+    "not_allowed": "アプリのルール、または公開デモの制限により、できない操作です。",
+    "unknown": "エラーが発生しました。もう一度お試しください。"
+  },
+  "top": {
+    "headline": "日本のテニス選手と、米国の大学をつなぐ。",
+    "lead": "リクルーターは来日前に選手を見つけ、選手は自分から将来をアピールできる。未成年の保護と NCAA の連絡ルールを、仕組みで守ります。",
+    "goHome": "ホームへ",
+    "features": {
+      "recruiters": {
+        "title": "条件で選手を探す",
+        "body": "卒業予定年・UTR・利き手・プレースタイル・英語力で絞り込み、ウォッチリストに保存できます。"
+      },
+      "players": {
+        "title": "自分からアピール",
+        "body": "戦績・動画・学業・英語スコアをまとめ、ショーケースイベントへの参加予定も表示できます。"
+      },
+      "safety": {
+        "title": "未成年を守る仕組み",
+        "body": "保護者の承認、認証済みリクルーターのみの連絡、学年ごとの連絡解禁日をデータベースで制御します。"
+      }
+    },
+    "tryDemo": "デモを試す",
+    "aboutTitle": "このアプリについて",
+    "aboutBody": "「指示の詳しさで、AI が作るアプリはどう変わるか」を調べた実験で、AI が作った3つのアプリの1つです。要件定義書を渡し、途中で人が確認しました。公開デモでは、新規登録・画像の提出・投稿・自由な文の送信を止めています。",
+    "aboutLink": "実験の内容とコードを GitHub で見る"
+  },
+  "login": {
+    "title": "だれになって試しますか？",
+    "sub": "登録は不要です。立場を選ぶと、その人の画面を見られます。",
+    "submit": "始める",
+    "accounts": {
+      "coach": {
+        "name": "大学のコーチ（認証済み）",
+        "try": "選手を探し、井上 莉子さん（2029年卒）を開いてみてください。2027年6月15日までは連絡できません。2027年卒の選手には送れます。"
+      },
+      "minor": {
+        "name": "選手・16歳",
+        "try": "コーチに連絡してみてください。選手からはいつでも送れますが、コーチは解禁日まで返信できません。"
+      },
+      "guardian": {
+        "name": "その選手の保護者",
+        "try": "子どもとコーチのやり取りを読めます。読むだけで、書き込みはできません。"
+      },
+      "adult": {
+        "name": "選手・18歳",
+        "try": "もう連絡してよい時期のコーチとやり取りできます。"
+      },
+      "unverified": {
+        "name": "大学のコーチ（未認証）",
+        "try": "選手を探せますが、大学への所属が承認されるまで、だれにも送れません。"
+      }
+    }
+  },
+  "guardian": {
+    "title": "見守り",
+    "sub": "お子さまの審査状況と、リクルーターとのやり取りを確認できます。",
+    "yourId": "保護者の身分証",
+    "contactOpen": "リクルーターからの連絡解禁日：{date}",
+    "conversations": "リクルーターとのやり取り",
+    "noConversations": "まだやり取りはありません。",
+    "view": "閲覧する",
+    "digestTitle": "保護者向けメールダイジェスト",
+    "designOnly": "設計のみ",
+    "digestBody": "毎週（または毎日）のまとめメールと、新しいリクルーターから初めて連絡が来たときの即時通知を予定しています。",
+    "back": "見守りに戻る",
+    "conversationTitle": "やり取りの閲覧",
+    "readOnly": "保護者は閲覧のみです。メッセージは送れません。"
+  },
+  "messages": {
+    "empty": "メッセージはまだありません。",
+    "showOriginal": "原文を表示",
+    "title": "メッセージ",
+    "sub": "日英の自動翻訳（モック）つき。",
+    "guardianVisible": "リクルーターとのメッセージは保護者も閲覧できます。",
+    "contactRecruiter": "リクルーターに連絡する",
+    "start": "メッセージを始める",
+    "playerCanAlways": "選手からはいつでも連絡できます。ただしリクルーターの返信は、あなたの連絡解禁日以降になります。",
+    "noConversations": "会話はまだありません。",
+    "back": "メッセージ一覧",
+    "playerBeforeOpen": "リクルーターからの返信は {date} 以降になります。",
+    "cannotSend": "現在このやり取りには送信できません",
+    "translationNote": "翻訳はモックです。",
+    "send": "送信",
+    "playerCommittedOther": "あなたは他の大学と契約済みのため、この大学のリクルーターからは新しいメッセージが届きません。あなたからは送信できます。",
+    "choosePhrase": "送る文を選ぶ（デモでは用意した文だけ）"
+  },
+  "contact": {
+    "title": "連絡",
+    "open": "連絡可",
+    "from": "{date}から連絡可",
+    "needVerification": "認証後に連絡可",
+    "openThread": "メッセージを開く",
+    "sendMessage": "メッセージを送る",
+    "beforeOpenDate": "この選手への連絡は {date} から可能です。それまではウォッチリストへの保存のみできます。",
+    "notVerifiedLong": "所属大学の認証が承認されるまで、選手にメッセージを送れません。",
+    "minorNote": "この選手は未成年です。メッセージは保護者も閲覧できます。",
+    "reason": {
+      "not_recruiter": "リクルーターのみ連絡できます",
+      "player_not_approved": "審査中の選手",
+      "blocked": "ブロック中",
+      "committed": "他校と契約済み",
+      "before_open_date": "解禁前",
+      "recruiter_not_verified": "未認証"
+    },
+    "committedLong": "この選手は他の大学と契約済みのため、新しいメッセージは送れません。これまでのやり取りは閲覧できます。"
+  },
+  "search": {
+    "title": "選手検索",
+    "sub": "承認済みの選手だけが表示されます。公開範囲の設定により、学校名などが表示されない場合があります。",
+    "notVerified": "所属大学の認証が審査中です。検索とウォッチリストは使えますが、メッセージは承認後に送れます。",
+    "gradYear": "卒業予定年",
+    "any": "指定なし",
+    "toeflMin": "TOEFL iBT 以上",
+    "event": "イベント参加",
+    "sort": "並び順",
+    "sortUtr": "UTR が高い順",
+    "sortGrad": "卒業予定年が早い順",
+    "contactableOnly": "今すぐ連絡できる選手のみ",
+    "submit": "検索",
+    "count": "{n}人",
+    "watched": "保存済み"
+  },
+  "player": {
+    "handedness": "利き手",
+    "hand": {
+      "right": "右利き",
+      "left": "左利き"
+    },
+    "playStyle": "プレースタイル",
+    "style": {
+      "aggressive_baseliner": "攻撃的ベースライナー",
+      "counter_puncher": "カウンターパンチャー",
+      "all_court": "オールラウンダー",
+      "serve_and_volley": "サーブ＆ボレー"
+    },
+    "schoolLevel": "学校",
+    "level": {
+      "junior_high": "中学",
+      "high_school": "高校",
+      "university": "大学"
+    },
+    "hidden": "非公開",
+    "minor": "未成年",
+    "adult": "成人",
+    "gradeN": "{n}年",
+    "gradYearValue": "{year}年 卒業予定（高校）",
+    "schoolHidden": "学校名非公開",
+    "born": "{year}年生まれ",
+    "verified": "本人確認済み",
+    "stats": "テニス・学業",
+    "jta": "JTAランキング",
+    "eiken": "英検",
+    "results": "戦績",
+    "videos": "プレー動画",
+    "watch": "ウォッチリストに保存",
+    "unwatch": "ウォッチリストから外す",
+    "events": "参加予定のイベント",
+    "committedTo": "契約済み（{university}）"
+  },
+  "home": {
+    "title": "ホーム",
+    "sub": "フォロー中の人の近況と、新しい投稿",
+    "tab": {
+      "following": "フォロー中",
+      "all": "すべて"
+    },
+    "empty": "投稿がありません。「すべて」タブや選手・大学をフォローしてみてください。",
+    "newPlayers": "新しく承認された選手",
+    "toSearch": "選手検索へ",
+    "discover": "見つける",
+    "findUniversities": "大学を探す",
+    "findEvents": "ショーケースイベント"
+  },
+  "social": {
+    "followers": "フォロワー {n}人",
+    "posts": "投稿"
+  },
+  "universities": {
+    "title": "大学",
+    "sub": "興味のある大学をフォローできます。",
+    "division": "区分",
+    "all": "すべて",
+    "filter": "絞り込む",
+    "followingBadge": "フォロー中",
+    "followers": "フォローしている選手 {n}人",
+    "rosterNeeds": "求めている選手像：",
+    "coaches": "コーチ・リクルーター",
+    "message": "メッセージ",
+    "messageNote": "選手からはいつでも連絡できます。コーチの返信は、あなたの連絡解禁日以降になります。"
+  },
+  "events": {
+    "title": "ショーケースイベント",
+    "sub": "どの主催者のイベントも同じ形で掲載しています。参加予定の選手を来日前に確認できます。",
+    "participants": "参加予定 {n}人",
+    "organizer": "主催者",
+    "back": "イベント一覧",
+    "participantList": "参加予定の選手（{n}人）",
+    "recruiterNote": "来日前に参加選手を確認し、「気になる」に保存できます。保存した選手はウォッチリスト画面にも表示されます。",
+    "interested": "気になる",
+    "joined": "参加予定"
+  },
+  "watchlist": {
+    "title": "ウォッチリスト",
+    "sub": "保存した選手は、相手には通知されません。",
+    "empty": "まだ保存した選手はいません。選手検索から保存できます。",
+    "remove": "外す",
+    "fromEvents": "イベントで「気になる」に保存した選手",
+    "emptyEvents": "まだありません。"
+  }
+}
