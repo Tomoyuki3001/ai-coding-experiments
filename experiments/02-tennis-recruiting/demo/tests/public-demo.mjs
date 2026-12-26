@@ -78,6 +78,8 @@ for (const [name, patch] of Object.entries({
 })) check(`アカウントの変更 ${name}`, !!(await other.auth.updateUser(patch)).error, "→ 変えられてしまった");
 check("変更の後もログインできる", !!(await signIn(accounts.coach)));
 check("新規登録", !!(await client().auth.signUp({ email: "visitor@example.com", password: "visitor-pass-1", options: { data: { role: "player" } } })).error);
+const settings = await (await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } })).json();
+check("認証の設定でも新規登録が無効", settings.disable_signup === true, "→ Supabase の管理画面で新規登録を無効にする");
 check("匿名ログイン", !!(await client().auth.signInAnonymously()).error);
 for (const email of ["admin@demo.example", "player05@demo.example", "j.carter@glsu.example"])
   check(`公開していないアカウント ${email}`, !!(await client().auth.signInWithPassword({ email, password })).error);
