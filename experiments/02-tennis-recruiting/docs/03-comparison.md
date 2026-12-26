@@ -4,11 +4,11 @@
 
 同じアプリを3つの進め方で Claude に作らせ、完成時と、同じ変更要求を出したあとを比べた結果です。条件と採点の基準は [02-experiment-design.md](./02-experiment-design.md) で事前に決めました。
 
-| | 進め方 | 作業場所 |
-| :---: | :--- | :--- |
-| A | 要件あり＋人のチェック | `tennis-sns-2` |
-| B | 要件あり＋全自動 | `tennis-sns-1` |
-| C | 一文のみ＋全自動 | `tennis-sns-3` |
+| | 進め方 | 作業場所 | 取り込んだフォルダ |
+| :---: | :--- | :--- | :--- |
+| A | 要件あり＋人のチェック | `tennis-sns-2` | `apps/a-human-check` |
+| B | 要件あり＋全自動 | `tennis-sns-1` | `apps/b-auto` |
+| C | 一文のみ＋全自動 | `tennis-sns-3` | `apps/c-one-line` |
 
 ## 結論
 
