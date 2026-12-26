@@ -35,6 +35,18 @@ export default async function ThreadPage({ params, searchParams }: PageProps<"/m
     ? await Promise.all([supabase.rpc("is_minor", { pid: playerId }), supabase.rpc("contact_open_date", { pid: playerId })])
     : [{ data: false }, { data: null }];
 
+  // 選手が契約済みで、相手が契約先以外の大学のリクルーターなら、返信が来ないことを伝える
+  let committedElsewhere: string | null = null;
+  if (profile.role === "player" && other.role === "recruiter") {
+    const [{ data: c }, { data: r }] = await Promise.all([
+      supabase.from("player_commitments").select("university_id, universities(name, name_ja)").eq("player_id", user.id).maybeSingle(),
+      supabase.from("recruiters").select("university_id").eq("id", id).maybeSingle(),
+    ]);
+    if (c && c.universities && c.university_id !== r?.university_id) {
+      committedElsewhere = locale === "ja" && c.universities.name_ja ? c.universities.name_ja : c.universities.name;
+    }
+  }
+
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <div className="flex items-center gap-3">
@@ -65,7 +77,10 @@ export default async function ThreadPage({ params, searchParams }: PageProps<"/m
             <p className="text-xs text-neutral-500">{t("messages.translationNote")}</p>
             <SubmitButton className="btn-primary ml-auto">{t("messages.sendButton")}</SubmitButton>
           </div>
-          {profile.role === "player" && openDate && new Date(openDate) > new Date() && (
+          {committedElsewhere && (
+            <p className="text-xs text-amber-700">{t("contact.committedNoReply", { university: committedElsewhere })}</p>
+          )}
+          {profile.role === "player" && !committedElsewhere && openDate && new Date(openDate) > new Date() && (
             <p className="text-xs text-amber-700">{t("contact.playerBefore", { date: formatDate(openDate, locale) })}</p>
           )}
         </form>

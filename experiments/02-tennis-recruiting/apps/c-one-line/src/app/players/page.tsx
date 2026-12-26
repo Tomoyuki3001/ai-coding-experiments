@@ -19,7 +19,7 @@ export default async function PlayersPage(props: PageProps<"/players">) {
 
   let query = supabase
     .from("player_profiles")
-    .select("*, profile:profiles!inner(display_name, display_name_en, bio)")
+    .select("*, profile:profiles!inner(display_name, display_name_en, bio), commitment:player_commitments(university)")
     .eq("is_public", true)
     .order("utr", { ascending: false, nullsFirst: false })
     .limit(60);
@@ -73,7 +73,7 @@ export default async function PlayersPage(props: PageProps<"/players">) {
       <p className="text-sm text-stone-500">{players?.length ?? 0} {t.search.results}</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {(players ?? []).map((p) => (
-          <PlayerCard key={p.id} player={p} profile={p.profile} t={t} />
+          <PlayerCard key={p.id} player={p} profile={p.profile} commitment={p.commitment} t={t} />
         ))}
       </div>
     </div>

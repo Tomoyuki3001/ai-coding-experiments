@@ -209,6 +209,28 @@ insert into public.messages (conversation_id, sender_id, body, body_lang, transl
 ('70000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000016', 'はじめまして。春のショーケースに参加します。よろしくお願いします。', 'ja',
  '[English (mock translation)] Nice to meet you. I will join the spring showcase. Thank you.', now() - interval '1 day');
 
+-- ---------- 契約済みの選手 ----------
+-- player05（2027卒・成人・解禁済み）は PCU と契約済み。
+--   PCU のコーチ（coach.miller）とはやり取りを続けられるが、
+--   契約前に連絡してきた GLSU のコーチ（j.carter）は新しいメッセージを送れない
+update public.players
+  set committed_university_id = '10000000-0000-0000-0000-000000000001',
+      committed_on = date '2026-11-12',
+      committed_recorded_by = '00000000-0000-0000-0000-00000000a001'
+  where profile_id = '30000000-0000-0000-0000-000000000005';
+
+insert into public.conversations (id, player_id, recruiter_id, created_by, created_at) values
+('70000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000005', '20000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', now() - interval '40 days'),
+('70000000-0000-0000-0000-000000000004', '30000000-0000-0000-0000-000000000005', '20000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', now() - interval '35 days');
+
+insert into public.messages (conversation_id, sender_id, body, body_lang, translated_body, created_at) values
+('70000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000001', 'Congratulations on signing with Pacific Coast University! Let''s talk about your arrival schedule.', 'en',
+ '[日本語訳（モック）] パシフィック・コースト大学との契約おめでとう！渡米のスケジュールについて話しましょう。', now() - interval '20 days'),
+('70000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000005', 'ありがとうございます！8月上旬に渡米する予定です。', 'ja',
+ '[English (mock translation)] Thank you! I plan to arrive in early August.', now() - interval '19 days'),
+('70000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000002', 'Hi Yamato, we would love to have you visit Great Lakes State University.', 'en',
+ '[日本語訳（モック）] こんにちは、ヤマトさん。ぜひグレートレイクス州立大学を見学に来てください。', now() - interval '35 days');
+
 -- ---------- モックメール（デモ用の例） ----------
 insert into public.mock_emails (to_email, subject, body, related_url) values
 ('guardian16@demo.local', '【テニスリクルーティングSNS】保護者登録のお願い / Guardian invitation',

@@ -18,6 +18,22 @@ export async function sendMessage(_: ActionState, formData: FormData): Promise<A
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: t.common.invalidInput };
 
+  // 選手が大学と正式に契約していたら、契約した大学以外のリクルーターからは送信を拒否する
+  // （同じ制限は DB の RLS でも強制している）
+  const { data: conv } = await supabase
+    .from("conversations")
+    .select("player_id, recruiter_id")
+    .eq("id", parsed.data.conversation_id)
+    .maybeSingle();
+  if (!conv) return { error: t.profile.cannotContact };
+  if (profile.id === conv.recruiter_id) {
+    const { data: allowed } = await supabase.rpc("recruiter_may_message", {
+      p_player: conv.player_id,
+      p_recruiter: conv.recruiter_id,
+    });
+    if (allowed !== true) return { error: t.profile.committedOther };
+  }
+
   const source = detectLang(parsed.data.body);
   const target = source === "ja" ? "en" : "ja";
   const translated = await translate(parsed.data.body, source, target);

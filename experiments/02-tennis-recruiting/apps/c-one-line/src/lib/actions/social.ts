@@ -110,6 +110,15 @@ export async function startConversation(formData: FormData) {
     .maybeSingle();
   if (existing) redirect(`/messages/${existing.id}`);
 
+  // 契約済みの選手には、契約した大学以外のリクルーターから会話を始められない（RLS でも検査される）
+  if (profile.role === "recruiter") {
+    const { data: allowed } = await supabase.rpc("recruiter_may_message", {
+      p_player: pair.player_id,
+      p_recruiter: pair.recruiter_id,
+    });
+    if (allowed !== true) redirect(`/u/${targetId}?error=committed`);
+  }
+
   // 連絡可否（ブロック・未確認リクルーターの制限）は RLS 側でも検査される
   const { data, error } = await supabase
     .from("conversations")

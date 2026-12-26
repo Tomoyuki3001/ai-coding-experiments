@@ -21,6 +21,8 @@ export type DirectoryPlayer = {
   gpa: number | null;
   is_minor: boolean | null;
   contact_open_date: string | null;
+  committed_university_name?: string | null;
+  committed_university_name_ja?: string | null;
 };
 
 // 検索結果・ウォッチリスト・イベント参加者で使う選手の行
@@ -40,6 +42,7 @@ export async function PlayerCard({
   const t = await getTranslations();
   const locale = await getLocale();
   const open = p.contact_open_date ? new Date(p.contact_open_date) <= new Date() : false;
+  const committedName = locale === "ja" && p.committed_university_name_ja ? p.committed_university_name_ja : p.committed_university_name;
 
   return (
     <div className="card flex flex-col gap-3 sm:flex-row sm:items-start">
@@ -50,6 +53,7 @@ export async function PlayerCard({
           </Link>
           {locale !== "en" && p.name_en && <span className="text-sm text-neutral-500">{p.name_en}</span>}
           {p.is_minor && <Pill tone="amber">{t("player.minor")}</Pill>}
+          {committedName && <Pill tone="emerald">{t("player.committed", { university: committedName })}</Pill>}
         </div>
         <div className="flex flex-wrap gap-1.5 text-xs">
           {p.grad_year && (
@@ -70,7 +74,7 @@ export async function PlayerCard({
         <p className="text-xs text-neutral-600">
           {[p.region ?? t("common.notPublic"), p.school_name].filter(Boolean).join(" · ")}
         </p>
-        {p.contact_open_date && (
+        {p.contact_open_date && !committedName && (
           <p className={`text-xs font-medium ${open ? "text-emerald-700" : "text-amber-700"}`}>
             {open
               ? t("contact.openSince", { date: formatDate(p.contact_open_date, locale) })

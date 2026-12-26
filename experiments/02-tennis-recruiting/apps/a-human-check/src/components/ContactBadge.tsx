@@ -16,6 +16,8 @@ export async function ContactBadge({ state }: { state: ContactState }) {
       );
     case "recruiter_not_verified":
       return <Badge color="gray">{t("needVerification")}</Badge>;
+    case "committed":
+      return <Badge color="red">{t("reason.committed")}</Badge>;
     default:
       return <Badge color="red">{t(`reason.${state.reason}`)}</Badge>;
   }

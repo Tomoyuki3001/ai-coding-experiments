@@ -10,7 +10,7 @@ export default async function WatchlistPage() {
   const { t } = await getDict();
   const { data: items } = await supabase
     .from("watchlist")
-    .select("note, player:player_profiles(*, profile:profiles!inner(display_name, display_name_en))")
+    .select("note, player:player_profiles(*, profile:profiles!inner(display_name, display_name_en), commitment:player_commitments(university))")
     .eq("recruiter_id", profile.id)
     .order("created_at", { ascending: false });
 
@@ -22,7 +22,7 @@ export default async function WatchlistPage() {
         {(items ?? []).map((item) =>
           item.player ? (
             <div key={item.player.id} className="space-y-2">
-              <PlayerCard player={item.player} profile={item.player.profile} t={t} />
+              <PlayerCard player={item.player} profile={item.player.profile} commitment={item.player.commitment} t={t} />
               <form action={updateWatchNote} className="flex gap-2">
                 <input type="hidden" name="player_id" value={item.player.id} />
                 <input name="note" defaultValue={item.note ?? ""} maxLength={500} placeholder={t.watchlist.note} className="input" aria-label={t.watchlist.note} />

@@ -52,3 +52,35 @@ export async function updateContactRule(form: FormData) {
   if (error || !data?.length) return redirect({ href: "/admin/settings?error=not_allowed", locale });
   redirect({ href: "/admin/settings?done=1", locale });
 }
+
+const commitmentSchema = z.object({
+  pid: z.guid(),
+  university: z.guid(),
+  signed_on: z.iso.date(),
+});
+
+// 契約の登録。可否（管理者のみ・承認済みの選手・署名日が未来でない）は DB 関数が判定する
+export async function setCommitment(form: FormData) {
+  const locale = str(form, "locale") || "ja";
+  const parsed = commitmentSchema.safeParse({
+    pid: str(form, "player_id"),
+    university: str(form, "university_id"),
+    signed_on: str(form, "signed_on"),
+  });
+  if (!parsed.success) return redirect({ href: "/admin/commitments?error=invalid_input", locale });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_commitment", parsed.data);
+  if (error) return redirect({ href: "/admin/commitments?error=not_allowed", locale });
+  revalidatePath(`/${locale}/admin/commitments`);
+  redirect({ href: "/admin/commitments?done=1", locale });
+}
+
+// 誤登録などのときの取り消し
+export async function clearCommitment(form: FormData) {
+  const locale = str(form, "locale") || "ja";
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_clear_commitment", { pid: str(form, "player_id") });
+  if (error) return redirect({ href: "/admin/commitments?error=not_allowed", locale });
+  revalidatePath(`/${locale}/admin/commitments`);
+  redirect({ href: "/admin/commitments?done=1", locale });
+}

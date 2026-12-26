@@ -7,10 +7,12 @@ import { login } from "../actions";
 // ダミーデータのアカウント（supabase/seed.sql と同じ。パスワードは全員 password123）
 const DEMO_ACCOUNTS = [
   { email: "emily.carter@pacificcoast.edu.test", key: "demoRecruiter" },
+  { email: "daniel.brooks@lakeshore.edu.test", key: "demoRecruiterOther" },
   { email: "maria.lopez@desertsun.edu.test", key: "demoRecruiterPending" },
   { email: "ren.sato@player.test", key: "demoPlayerAdult" },
   { email: "misaki.suzuki@player.test", key: "demoPlayerMinor" },
   { email: "yamato.ito@player.test", key: "demoPlayerBeforeContact" },
+  { email: "yuma.yoshida@player.test", key: "demoPlayerCommitted" },
   { email: "yumi.suzuki@parent.test", key: "demoParent" },
   { email: "admin@tennis-sns.test", key: "demoAdmin" },
 ] as const;

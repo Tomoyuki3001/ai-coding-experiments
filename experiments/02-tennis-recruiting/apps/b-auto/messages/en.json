@@ -88,6 +88,8 @@
     "demoPlayerAdult": "Player (18, senior)",
     "demoPlayerMinor": "Player (17, senior, with guardian)",
     "demoPlayerBeforeContact": "Player (16, sophomore, before contact date)",
+    "demoPlayerCommitted": "Player (committed to Pacific Coast)",
+    "demoRecruiterOther": "Recruiter (verified, Lakeshore State)",
     "demoParent": "Guardian (Misaki Suzuki's mother)",
     "demoAdmin": "Administrator",
     "signupTitle": "Sign up",
@@ -173,11 +175,22 @@
     "eiken": "Eiken",
     "bio": "About",
     "minor": "Minor",
-    "classOf": "Class of {year}"
+    "classOf": "Class of {year}",
+    "committed": "Committed ({university})",
+    "committedOn": "Committed to {university} on {date}"
   },
-  "gender": { "male": "Men's", "female": "Women's" },
-  "schoolLevel": { "high_school": "High school", "university": "College" },
-  "handedness": { "right": "Right-handed", "left": "Left-handed" },
+  "gender": {
+    "male": "Men's",
+    "female": "Women's"
+  },
+  "schoolLevel": {
+    "high_school": "High school",
+    "university": "College"
+  },
+  "handedness": {
+    "right": "Right-handed",
+    "left": "Left-handed"
+  },
   "playStyle": {
     "aggressive_baseliner": "Aggressive baseliner",
     "counter_puncher": "Counter-puncher",
@@ -223,7 +236,9 @@
     "playerNote": "Players can reach out any time, but recruiters can only reply from the contact date.",
     "guardianCanRead": "The player's guardian can read this conversation.",
     "selfInfo": "Recruiters can contact you from {date}.",
-    "playerBefore": "Recruiters can reply from {date} (NCAA rules)."
+    "playerBefore": "Recruiters can reply from {date} (NCAA rules).",
+    "reason_player_committed": "This player has committed to another university, so you cannot send new messages.",
+    "committedNoReply": "You have committed to {university}, so recruiters from other universities cannot reply to this message."
   },
   "watchlist": {
     "title": "Watchlist",
@@ -375,7 +390,16 @@
     "close": "Mark resolved",
     "contactRule": "Contact date rule",
     "contactRuleBody": "Recruiters may contact a player from {month}/{day}, {years} years before the player's class year.",
-    "contactRuleExample": "Example: class of 2029 → from {date}"
+    "contactRuleExample": "Example: class of 2029 → from {date}",
+    "commitments": "Commitments",
+    "commitmentsSub": "Record a commitment once you confirm it (e.g. a signed scholarship agreement). Recruiters from other universities can then no longer send new messages to the player (enforced in the database).",
+    "player": "Player",
+    "signedOn": "Signed on",
+    "register": "Record",
+    "cancelCommitment": "Remove",
+    "noCommitments": "No committed players.",
+    "selectPlayer": "Select a player",
+    "selectUniversity": "Select a university"
   },
   "mailbox": {
     "title": "Dev mailbox",

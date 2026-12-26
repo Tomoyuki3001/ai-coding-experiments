@@ -447,6 +447,22 @@ for k, ja, en in [("profile","プロフィール","Profile"),("post","投稿","P
 s("admin.reportAction.resolved", "対応済みにする", "Mark resolved")
 s("admin.reportAction.dismissed", "却下", "Dismiss")
 
+# 契約済み選手への連絡制限（2026-12-10）
+s("nav.adminCommitments", "契約", "Commitments")
+s("player.committedTo", "契約済み（{university}）", "Committed ({university})")
+s("contact.committedLong", "この選手は他の大学と契約済みのため、新しいメッセージは送れません。これまでのやり取りは閲覧できます。", "This player has committed to another university, so you cannot send new messages. You can still read past messages.")
+s("messages.playerCommittedOther", "あなたは他の大学と契約済みのため、この大学のリクルーターからは新しいメッセージが届きません。あなたからは送信できます。", "Because you have committed to another university, recruiters from this university can no longer send you new messages. You can still send messages.")
+s("admin.commitmentsTitle", "契約の登録", "Commitments")
+s("admin.commitmentsSub", "選手が大学と正式に契約（奨学金契約への署名など）したら登録します。契約の確認はモックです。", "Record a player's official commitment (e.g. a signed scholarship agreement). Verification is mocked.")
+s("admin.commitmentNew", "新しく登録する", "Record a commitment")
+s("admin.commitmentPlayer", "選手（承認済み・未契約）", "Player (approved, not committed)")
+s("admin.commitmentUniversity", "契約した大学", "University")
+s("admin.commitmentSignedOn", "署名日", "Signed on")
+s("admin.commitmentRegister", "登録", "Record")
+s("admin.commitmentNote", "登録すると、契約した大学以外のリクルーターは、この選手に会話の開始・送信・返信ができなくなります（DB の RLS で拒否）。選手からの送信と、契約した大学とのやり取りは続けられます。", "Once recorded, recruiters from other universities cannot start, send or reply to conversations with this player (denied by RLS). The player can still send messages, and the committed university can keep talking.")
+s("admin.commitmentList", "契約済みの選手", "Committed players")
+s("admin.commitmentClear", "取り消す", "Remove")
+
 def build(idx):
     out = {}
     for path, vals in M.items():

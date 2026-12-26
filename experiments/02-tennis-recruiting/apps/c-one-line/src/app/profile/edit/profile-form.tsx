@@ -100,6 +100,7 @@ export function ProfileForm({ t, profile, detail }: { t: Dict; profile: Profile;
           {text("state", t.recruiter.state, { maxLength: 40 })}
           {text("website", t.recruiter.website, { type: "url", placeholder: "https://" })}
           {!detail.verified && <p className="text-sm text-amber-700 sm:col-span-2">{t.recruiter.unverifiedNote}</p>}
+          {detail.verified === true && <p className="text-sm text-stone-500 sm:col-span-2">{t.recruiter.universityChangeNote}</p>}
         </section>
       )}
 

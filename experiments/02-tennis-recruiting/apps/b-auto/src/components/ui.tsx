@@ -26,12 +26,13 @@ export function StatusBadge({ status }: { status: string }) {
   );
 }
 
-export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "court" | "amber" | "red" }) {
+export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "court" | "amber" | "red" | "emerald" }) {
   const tones = {
     neutral: "bg-neutral-100 text-neutral-700",
     court: "bg-court-light text-court-dark",
     amber: "bg-amber-100 text-amber-800",
     red: "bg-red-100 text-red-800",
+    emerald: "bg-emerald-100 text-emerald-800",
   };
   return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${tones[tone]}`}>{children}</span>;
 }

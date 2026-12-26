@@ -213,6 +213,44 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"player_commitments": {
+                  Row: {
+                    "created_at": string,"player_id": string,"recorded_by": string | null,"signed_on": string,"university_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"player_id": string,"recorded_by"?: string | null,"signed_on": string,"university_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"player_id"?: string,"recorded_by"?: string | null,"signed_on"?: string,"university_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "player_commitments_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: true
+      referencedRelation: "player_directory"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "player_commitments_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: true
+      referencedRelation: "players"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "player_commitments_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "player_commitments_university_id_fkey"
+      columns: ["university_id"]
+isOneToOne: false
+      referencedRelation: "universities"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"players": {
                   Row: {
                     "bio": string | null,"birth_date": string,"created_at": string,"eiken": string | null,"gender": string | null,"gpa": number | null,"grad_year": number,"handedness": string | null,"id": string,"id_document_path": string | null,"jta_rank": number | null,"name_en": string | null,"name_ja": string | null,"play_style": string | null,"region": string | null,"results": string | null,"school_level": string,"school_name": string | null,"show_region": boolean,"show_school": boolean,"toefl": number | null,"updated_at": string,"utr": number | null,"verification_status": Database["public"]['Enums']["verification_status"],"video_url": string | null
@@ -408,11 +446,17 @@ isOneToOne: false
           Views: {
             "player_directory": {
                   Row: {
-                    "bio": string | null,"contact_open_date": string | null,"display_name": string,"eiken": string | null,"gender": string | null,"gpa": number | null,"grad_year": number,"handedness": string | null,"id": string,"is_minor": boolean | null,"jta_rank": number | null,"name_en": string | null,"name_ja": string | null,"play_style": string | null,"region": string | null,"results": string | null,"school_level": string,"school_name": string | null,"toefl": number | null,"utr": number | null,"video_url": string | null
+                    "bio": string | null,"committed_on": string | null,"committed_university_id": string | null,"committed_university_name": string | null,"committed_university_name_ja": string | null,"contact_open_date": string | null,"display_name": string,"eiken": string | null,"gender": string | null,"gpa": number | null,"grad_year": number,"handedness": string | null,"id": string,"is_minor": boolean | null,"jta_rank": number | null,"name_en": string | null,"name_ja": string | null,"play_style": string | null,"region": string | null,"results": string | null,"school_level": string,"school_name": string | null,"toefl": number | null,"utr": number | null,"video_url": string | null
                   }
                   ComputedFields: never
                   Relationships: [
                     {
+      foreignKeyName: "player_commitments_university_id_fkey"
+      columns: ["committed_university_id"]
+isOneToOne: false
+      referencedRelation: "universities"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "players_id_fkey"
       columns: ["id"]
 isOneToOne: true
@@ -425,6 +469,12 @@ isOneToOne: true
           Functions: {
             "accept_guardian_invite":
 { Args: { "doc_path": string,"token": string }; Returns: undefined
+                           },
+"admin_clear_commitment":
+{ Args: { "pid": string }; Returns: undefined
+                           },
+"admin_set_commitment":
+{ Args: { "pid": string,"signed": string,"univ": string }; Returns: undefined
                            },
 "admin_set_guardian_status":
 { Args: { "link_id": string,"new_status": Database["public"]['Enums']["verification_status"] }; Returns: undefined
@@ -457,6 +507,9 @@ isOneToOne: true
                            },
 "is_blocked_between":
 { Args: { "a": string,"b": string }; Returns: boolean
+                           },
+"is_committed_elsewhere":
+{ Args: { "pid": string,"rid": string }; Returns: boolean
                            },
 "is_guardian_of":
 { Args: { "gid": string,"pid": string }; Returns: boolean

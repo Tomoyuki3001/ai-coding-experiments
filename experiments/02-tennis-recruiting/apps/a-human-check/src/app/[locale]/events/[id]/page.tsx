@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { toggleEventParticipation, toggleEventSave } from "@/app/[locale]/social-actions";
+import { CommitmentBadge } from "@/components/CommitmentBadge";
 import { ContactBadge } from "@/components/ContactBadge";
 import { FormError } from "@/components/FormError";
 import { Alert, btn, btnSecondary, Card } from "@/components/ui";
@@ -23,7 +24,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[l
   const { data: parts } = await supabase.from("event_participants").select("player_id").eq("event_id", id);
   const ids = (parts ?? []).map((p) => p.player_id);
   const [{ data: players }, { data: saved }] = await Promise.all([
-    supabase.from("player_directory").select("id, name_ja, name_en, utr, grad_year, handedness, play_style, contact_open_date").in("id", ids).order("utr", { ascending: false }),
+    supabase.from("player_directory").select("id, name_ja, name_en, utr, grad_year, handedness, play_style, contact_open_date, committed_university_id, committed_university_name, committed_university_name_ja").in("id", ids).order("utr", { ascending: false }),
     profile.role === "recruiter"
       ? supabase.from("event_saved_players").select("player_id").eq("event_id", id).eq("recruiter_id", userId)
       : Promise.resolve({ data: [] }),
@@ -31,6 +32,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[l
   const savedSet = new Set((saved ?? []).map((s) => s.player_id));
   const joined = ids.includes(userId);
   const verified = recruiter?.verification_status === "approved";
+  const viewer = { verified, universityId: recruiter?.university_id ?? null };
   const description = locale === "ja" ? e.description_ja ?? e.description_en : e.description_en ?? e.description_ja;
 
   return (
@@ -76,7 +78,8 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[l
               </div>
               {profile.role === "recruiter" ? (
                 <div className="flex items-center gap-2">
-                  <ContactBadge state={contactStateForList(verified, p.contact_open_date)} />
+                  <ContactBadge state={contactStateForList(viewer, p)} />
+                  <CommitmentBadge locale={locale} player={p} />
                   <form action={toggleEventSave}>
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="event_id" value={id} />

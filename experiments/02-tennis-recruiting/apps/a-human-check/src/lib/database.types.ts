@@ -375,17 +375,29 @@ isOneToOne: false
                   ]
                 },"players": {
                   Row: {
-                    "bio_en": string | null,"bio_ja": string | null,"birth_date": string,"eiken": string | null,"gpa": number | null,"grad_year": number,"grade": number,"handedness": Database["public"]['Enums']["handedness"] | null,"ielts": number | null,"is_committed": boolean,"jta_rank": number | null,"name_en": string,"name_ja": string,"play_style": Database["public"]['Enums']["play_style"] | null,"profile_id": string,"region": string | null,"school_level": Database["public"]['Enums']["school_level"],"school_name": string | null,"show_academics": boolean,"show_birth_year": boolean,"show_region": boolean,"show_school": boolean,"toefl_ibt": number | null,"updated_at": string,"utr": number | null,"verification_status": Database["public"]['Enums']["verification_status"],"verified_at": string | null,"video_urls": (string)[]
+                    "bio_en": string | null,"bio_ja": string | null,"birth_date": string,"committed_on": string | null,"committed_recorded_by": string | null,"committed_university_id": string | null,"eiken": string | null,"gpa": number | null,"grad_year": number,"grade": number,"handedness": Database["public"]['Enums']["handedness"] | null,"ielts": number | null,"jta_rank": number | null,"name_en": string,"name_ja": string,"play_style": Database["public"]['Enums']["play_style"] | null,"profile_id": string,"region": string | null,"school_level": Database["public"]['Enums']["school_level"],"school_name": string | null,"show_academics": boolean,"show_birth_year": boolean,"show_region": boolean,"show_school": boolean,"toefl_ibt": number | null,"updated_at": string,"utr": number | null,"verification_status": Database["public"]['Enums']["verification_status"],"verified_at": string | null,"video_urls": (string)[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "bio_en"?: string | null,"bio_ja"?: string | null,"birth_date": string,"eiken"?: string | null,"gpa"?: number | null,"grad_year": number,"grade": number,"handedness"?: Database["public"]['Enums']["handedness"] | null,"ielts"?: number | null,"is_committed"?: boolean,"jta_rank"?: number | null,"name_en": string,"name_ja": string,"play_style"?: Database["public"]['Enums']["play_style"] | null,"profile_id": string,"region"?: string | null,"school_level": Database["public"]['Enums']["school_level"],"school_name"?: string | null,"show_academics"?: boolean,"show_birth_year"?: boolean,"show_region"?: boolean,"show_school"?: boolean,"toefl_ibt"?: number | null,"updated_at"?: string,"utr"?: number | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"video_urls"?: (string)[]
+                    "bio_en"?: string | null,"bio_ja"?: string | null,"birth_date": string,"committed_on"?: string | null,"committed_recorded_by"?: string | null,"committed_university_id"?: string | null,"eiken"?: string | null,"gpa"?: number | null,"grad_year": number,"grade": number,"handedness"?: Database["public"]['Enums']["handedness"] | null,"ielts"?: number | null,"jta_rank"?: number | null,"name_en": string,"name_ja": string,"play_style"?: Database["public"]['Enums']["play_style"] | null,"profile_id": string,"region"?: string | null,"school_level": Database["public"]['Enums']["school_level"],"school_name"?: string | null,"show_academics"?: boolean,"show_birth_year"?: boolean,"show_region"?: boolean,"show_school"?: boolean,"toefl_ibt"?: number | null,"updated_at"?: string,"utr"?: number | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"video_urls"?: (string)[]
                   }
                   Update: {
-                    "bio_en"?: string | null,"bio_ja"?: string | null,"birth_date"?: string,"eiken"?: string | null,"gpa"?: number | null,"grad_year"?: number,"grade"?: number,"handedness"?: Database["public"]['Enums']["handedness"] | null,"ielts"?: number | null,"is_committed"?: boolean,"jta_rank"?: number | null,"name_en"?: string,"name_ja"?: string,"play_style"?: Database["public"]['Enums']["play_style"] | null,"profile_id"?: string,"region"?: string | null,"school_level"?: Database["public"]['Enums']["school_level"],"school_name"?: string | null,"show_academics"?: boolean,"show_birth_year"?: boolean,"show_region"?: boolean,"show_school"?: boolean,"toefl_ibt"?: number | null,"updated_at"?: string,"utr"?: number | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"video_urls"?: (string)[]
+                    "bio_en"?: string | null,"bio_ja"?: string | null,"birth_date"?: string,"committed_on"?: string | null,"committed_recorded_by"?: string | null,"committed_university_id"?: string | null,"eiken"?: string | null,"gpa"?: number | null,"grad_year"?: number,"grade"?: number,"handedness"?: Database["public"]['Enums']["handedness"] | null,"ielts"?: number | null,"jta_rank"?: number | null,"name_en"?: string,"name_ja"?: string,"play_style"?: Database["public"]['Enums']["play_style"] | null,"profile_id"?: string,"region"?: string | null,"school_level"?: Database["public"]['Enums']["school_level"],"school_name"?: string | null,"show_academics"?: boolean,"show_birth_year"?: boolean,"show_region"?: boolean,"show_school"?: boolean,"toefl_ibt"?: number | null,"updated_at"?: string,"utr"?: number | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"verified_at"?: string | null,"video_urls"?: (string)[]
                   }
                   Relationships: [
                     {
+      foreignKeyName: "players_committed_recorded_by_fkey"
+      columns: ["committed_recorded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "players_committed_university_id_fkey"
+      columns: ["committed_university_id"]
+isOneToOne: false
+      referencedRelation: "universities"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "players_profile_id_fkey"
       columns: ["profile_id"]
 isOneToOne: true
@@ -556,11 +568,17 @@ isOneToOne: false
           Views: {
             "player_directory": {
                   Row: {
-                    "avatar_url": string | null,"bio_en": string | null,"bio_ja": string | null,"birth_year": number | null,"contact_open_date": string | null,"eiken": string | null,"gpa": number | null,"grad_year": number,"grade": number,"handedness": Database["public"]['Enums']["handedness"] | null,"id": string,"ielts": number | null,"is_minor": boolean | null,"jta_rank": number | null,"name_en": string,"name_ja": string,"play_style": Database["public"]['Enums']["play_style"] | null,"region": string | null,"school_level": Database["public"]['Enums']["school_level"],"school_name": string | null,"toefl_ibt": number | null,"utr": number | null,"verified_at": string | null,"video_urls": (string)[]
+                    "avatar_url": string | null,"bio_en": string | null,"bio_ja": string | null,"birth_year": number | null,"committed_on": string | null,"committed_university_id": string | null,"committed_university_name": string | null,"committed_university_name_ja": string | null,"contact_open_date": string | null,"eiken": string | null,"gpa": number | null,"grad_year": number,"grade": number,"handedness": Database["public"]['Enums']["handedness"] | null,"id": string,"ielts": number | null,"is_minor": boolean | null,"jta_rank": number | null,"name_en": string,"name_ja": string,"play_style": Database["public"]['Enums']["play_style"] | null,"region": string | null,"school_level": Database["public"]['Enums']["school_level"],"school_name": string | null,"toefl_ibt": number | null,"utr": number | null,"verified_at": string | null,"video_urls": (string)[]
                   }
                   ComputedFields: never
                   Relationships: [
                     {
+      foreignKeyName: "players_committed_university_id_fkey"
+      columns: ["committed_university_id"]
+isOneToOne: false
+      referencedRelation: "universities"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "players_profile_id_fkey"
       columns: ["id"]
 isOneToOne: true
@@ -571,11 +589,17 @@ isOneToOne: true
                 }
           }
           Functions: {
-            "admin_review_player":
+            "admin_clear_commitment":
+{ Args: { "pid": string }; Returns: undefined
+                           },
+"admin_review_player":
 { Args: { "approve": boolean,"pid": string }; Returns: undefined
                            },
 "admin_review_recruiter":
 { Args: { "approve": boolean,"rid": string }; Returns: undefined
+                           },
+"admin_set_commitment":
+{ Args: { "pid": string,"signed_on": string,"university": string }; Returns: undefined
                            },
 "adult_age":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -624,6 +648,9 @@ isOneToOne: true
 "is_blocked_between":
 { Args: { "a": string,"b": string }; Returns: boolean
                            },
+"is_committed_elsewhere":
+{ Args: { "pid": string,"rid": string }; Returns: boolean
+                           },
 "is_guardian_of":
 { Args: { "pid": string }; Returns: boolean
                            },
@@ -641,6 +668,9 @@ isOneToOne: true
                            },
 "recruiter_contact_block_reason":
 { Args: { "pid": string }; Returns: string
+                           },
+"recruiter_university_of":
+{ Args: { "rid": string }; Returns: string
                            },
 "submit_identity_document":
 { Args: { "path": string }; Returns: undefined

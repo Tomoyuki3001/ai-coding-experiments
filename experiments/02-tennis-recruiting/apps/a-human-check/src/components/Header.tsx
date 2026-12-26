@@ -32,6 +32,7 @@ const navByRole: Record<Role, { href: string; key: string }[]> = {
   ],
   admin: [
     { href: "/admin/verifications", key: "adminVerifications" },
+    { href: "/admin/commitments", key: "adminCommitments" },
     { href: "/admin/reports", key: "adminReports" },
     { href: "/admin/settings", key: "adminSettings" },
     { href: "/dev/mailbox", key: "mailbox" },

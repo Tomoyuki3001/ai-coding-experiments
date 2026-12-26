@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { removeFromWatchlist, updateWatchNote } from "@/app/[locale]/social-actions";
+import { CommitmentBadge } from "@/components/CommitmentBadge";
 import { ContactBadge } from "@/components/ContactBadge";
 import { Alert, btnDanger, btnSecondary, Card, input, PageTitle } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -12,6 +13,7 @@ export default async function WatchlistPage({ params, searchParams }: PageProps<
   const { supabase, recruiter } = await requireSession(locale, ["recruiter"]);
   const t = await getTranslations("watchlist");
   const verified = recruiter?.verification_status === "approved";
+  const viewer = { verified, universityId: recruiter?.university_id ?? null };
 
   const [{ data: items }, { data: eventSaves }] = await Promise.all([
     supabase.from("watchlist_items").select("player_id, note, created_at").order("created_at", { ascending: false }),
@@ -20,7 +22,7 @@ export default async function WatchlistPage({ params, searchParams }: PageProps<
   const ids = [...new Set([...(items ?? []).map((i) => i.player_id), ...(eventSaves ?? []).map((e) => e.player_id)])];
   const { data: players } = await supabase
     .from("player_directory")
-    .select("id, name_ja, name_en, utr, grad_year, contact_open_date")
+    .select("id, name_ja, name_en, utr, grad_year, contact_open_date, committed_university_id, committed_university_name, committed_university_name_ja")
     .in("id", ids);
   const byId = new Map((players ?? []).map((p) => [p.id, p]));
   const name = (id: string) => {
@@ -45,7 +47,10 @@ export default async function WatchlistPage({ params, searchParams }: PageProps<
                     <Link href={`/players/${i.player_id}`} className="font-medium text-brand hover:underline">{name(i.player_id)}</Link>
                     <span className="ml-2 text-xs text-gray-500">UTR {p.utr ?? "-"} ・ {p.grad_year}</span>
                   </div>
-                  <ContactBadge state={contactStateForList(verified, p.contact_open_date)} />
+                  <div className="flex items-center gap-1">
+                    <ContactBadge state={contactStateForList(viewer, p)} />
+                    <CommitmentBadge locale={locale} player={p} />
+                  </div>
                 </div>
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <form action={updateWatchNote} className="flex flex-1 gap-2">

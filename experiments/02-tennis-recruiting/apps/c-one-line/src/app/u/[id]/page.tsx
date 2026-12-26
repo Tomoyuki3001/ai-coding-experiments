@@ -4,7 +4,7 @@ import { z } from "zod";
 import { requireViewer } from "@/lib/auth";
 import { getDict } from "@/lib/i18n";
 import { startConversation, toggleBlock, toggleWatch } from "@/lib/actions/social";
-import { VerifiedBadge } from "@/components/cards";
+import { CommittedBadge, VerifiedBadge } from "@/components/cards";
 import { ReportForm } from "./report-form";
 
 export default async function UserPage(props: PageProps<"/u/[id]">) {
@@ -32,7 +32,14 @@ export default async function UserPage(props: PageProps<"/u/[id]">) {
 
   const canMessage = !isMe && me.role !== profile.role;
   const pair = me.role === "player" ? [me.id, id] : [id, me.id];
-  const [{ data: canContact }, { data: block }, { data: watched }, { data: conversation }] = await Promise.all([
+  const [
+    { data: canContact },
+    { data: block },
+    { data: watched },
+    { data: conversation },
+    { data: commitment },
+    { data: mayMessage },
+  ] = await Promise.all([
     canMessage
       ? supabase.rpc("can_contact", { p_player: pair[0], p_recruiter: pair[1], p_initiator: me.id })
       : Promise.resolve({ data: false }),
@@ -43,7 +50,16 @@ export default async function UserPage(props: PageProps<"/u/[id]">) {
     canMessage
       ? supabase.from("conversations").select("id").eq("player_id", pair[0]).eq("recruiter_id", pair[1]).maybeSingle()
       : Promise.resolve({ data: null }),
+    isPlayer
+      ? supabase.from("player_commitments").select("university").eq("player_id", id).maybeSingle()
+      : Promise.resolve({ data: null }),
+    // 契約による制限（リクルーターが選手を見ているときだけ判定）
+    canMessage && me.role === "recruiter"
+      ? supabase.rpc("recruiter_may_message", { p_player: pair[0], p_recruiter: pair[1] })
+      : Promise.resolve({ data: true }),
   ]);
+  // 選手が他大学と契約済みのため、このリクルーターからは送れない
+  const blockedByCommitment = Boolean(commitment) && mayMessage !== true;
 
   const rows: Array<[string, React.ReactNode]> = player
     ? [
@@ -92,7 +108,9 @@ export default async function UserPage(props: PageProps<"/u/[id]">) {
             {profile.display_name_en && <p className="text-stone-500">{profile.display_name_en}</p>}
           </div>
           {recruiter && <VerifiedBadge verified={recruiter.verified} t={t} />}
+          {commitment && <CommittedBadge university={commitment.university} t={t} />}
         </div>
+        {commitment && <p className="text-sm text-stone-600">{t.profile.committedNote}</p>}
         {recruiter && !recruiter.verified && <p className="text-sm text-amber-700">{t.recruiter.unverifiedNote}</p>}
         {profile.bio && <p className="whitespace-pre-wrap text-stone-700">{profile.bio}</p>}
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
@@ -121,9 +139,15 @@ export default async function UserPage(props: PageProps<"/u/[id]">) {
                   <button className="btn w-full">{t.profile.message}</button>
                 </form>
               ) : (
-                <p className="rounded-lg bg-stone-100 p-3 text-sm text-stone-600">{t.profile.cannotContact}</p>
+                <p className="rounded-lg bg-stone-100 p-3 text-sm text-stone-600">
+                  {blockedByCommitment ? t.profile.committedOther : t.profile.cannotContact}
+                </p>
               ))}
+            {conversation && blockedByCommitment && (
+              <p className="text-sm text-stone-600">{t.profile.committedOther}</p>
+            )}
             {search.error === "contact" && <p className="text-sm text-red-600">{t.profile.cannotContact}</p>}
+            {search.error === "committed" && <p className="text-sm text-red-600">{t.profile.committedOther}</p>}
             {me.role === "recruiter" && isPlayer && (
               <form action={toggleWatch}>
                 <input type="hidden" name="player_id" value={id} />

@@ -27,7 +27,8 @@
       "admin": "Admin"
     },
     "settings": "Settings",
-    "adminReports": "Reports"
+    "adminReports": "Reports",
+    "adminCommitments": "Commitments"
   },
   "status": {
     "draft": "Not submitted",
@@ -249,7 +250,17 @@
     "reportAction": {
       "resolved": "Mark resolved",
       "dismissed": "Dismiss"
-    }
+    },
+    "commitmentsTitle": "Commitments",
+    "commitmentsSub": "Record a player's official commitment (e.g. a signed scholarship agreement). Verification is mocked.",
+    "commitmentNew": "Record a commitment",
+    "commitmentPlayer": "Player (approved, not committed)",
+    "commitmentUniversity": "University",
+    "commitmentSignedOn": "Signed on",
+    "commitmentRegister": "Record",
+    "commitmentNote": "Once recorded, recruiters from other universities cannot start, send or reply to conversations with this player (denied by RLS). The player can still send messages, and the committed university can keep talking.",
+    "commitmentList": "Committed players",
+    "commitmentClear": "Remove"
   },
   "mailbox": {
     "title": "Mock mailbox",
@@ -273,7 +284,8 @@
     "cannotSend": "You cannot send in this conversation now",
     "translationNote": "Translated to the other language on send (mock).",
     "send": "Send",
-    "reported": "Report submitted."
+    "reported": "Report submitted.",
+    "playerCommittedOther": "Because you have committed to another university, recruiters from this university can no longer send you new messages. You can still send messages."
   },
   "contact": {
     "title": "Contact",
@@ -292,7 +304,8 @@
       "committed": "Committed elsewhere",
       "before_open_date": "Before contact date",
       "recruiter_not_verified": "Not verified"
-    }
+    },
+    "committedLong": "This player has committed to another university, so you cannot send new messages. You can still read past messages."
   },
   "search": {
     "title": "Search players",
@@ -345,7 +358,8 @@
     "notePlaceholder": "Note (optional)",
     "watch": "Save to watchlist",
     "unwatch": "Remove from watchlist",
-    "events": "Upcoming events"
+    "events": "Upcoming events",
+    "committedTo": "Committed ({university})"
   },
   "home": {
     "title": "Home",

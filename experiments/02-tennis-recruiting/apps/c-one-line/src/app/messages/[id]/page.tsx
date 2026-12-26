@@ -35,6 +35,12 @@ export default async function ConversationPage(props: PageProps<"/messages/[id]"
     .neq("sender_id", me.id)
     .is("read_at", null);
 
+  // 選手が他大学と契約済みなら、このリクルーターには入力欄を出さない（送信はサーバー側でも拒否される）
+  const { data: mayMessage } =
+    me.id === conv.recruiter_id
+      ? await supabase.rpc("recruiter_may_message", { p_player: conv.player_id, p_recruiter: conv.recruiter_id })
+      : { data: true };
+
   const otherId = me.id === conv.player_id ? conv.recruiter_id : conv.player_id;
   const otherName = me.id === conv.player_id ? conv.recruiter?.profile.display_name : conv.player?.profile.display_name;
 
@@ -74,7 +80,11 @@ export default async function ConversationPage(props: PageProps<"/messages/[id]"
           );
         })}
       </ol>
-      <Composer t={t} conversationId={id} />
+      {mayMessage === true ? (
+        <Composer t={t} conversationId={id} />
+      ) : (
+        <p className="card text-sm text-stone-600">{t.profile.committedOther}</p>
+      )}
     </div>
   );
 }

@@ -34,3 +34,21 @@ export async function closeReport(formData: FormData) {
   await supabase.from("reports").update({ status: "closed" }).eq("id", String(formData.get("id")));
   revalidatePath("/admin");
 }
+
+// 契約の登録（奨学金契約への署名などを管理者が確認して登録する）
+export async function setCommitment(formData: FormData) {
+  const { supabase } = await requireViewer(["admin"]);
+  const { error } = await supabase.rpc("admin_set_commitment", {
+    pid: String(formData.get("player_id")),
+    univ: String(formData.get("university_id")),
+    signed: String(formData.get("signed_on")),
+  });
+  if (error) redirect("/admin?error=unknown");
+  revalidatePath("/admin");
+}
+
+export async function clearCommitment(formData: FormData) {
+  const { supabase } = await requireViewer(["admin"]);
+  await supabase.rpc("admin_clear_commitment", { pid: String(formData.get("player_id")) });
+  revalidatePath("/admin");
+}

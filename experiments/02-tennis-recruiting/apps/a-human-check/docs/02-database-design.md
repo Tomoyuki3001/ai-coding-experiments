@@ -102,7 +102,9 @@ erDiagram
 | video_urls | text[] | プレー動画（YouTube 等の URL。アップロードはしない） |
 | show_school / show_region / show_academics / show_birth_year | boolean | 公開範囲の設定 |
 | verification_status | verification_status | 本人確認・保護者承認の進み具合 |
-| is_committed | boolean default false | 他校と契約済み（**設計のみ**。連絡ブロックの判定に将来使う） |
+| committed_university_id | uuid null → universities | 正式に契約した大学（null なら未契約）。**本人は変更できず、管理者が `admin_set_commitment` で登録**（2026-12-10 追加。旧 `is_committed` を置き換え） |
+| committed_on | date null | 契約（奨学金契約への署名など）の日付。`committed_university_id` と同時に入る（CHECK 制約） |
+| committed_recorded_by | uuid null → profiles | 登録した管理者 |
 | updated_at | timestamptz | |
 
 **player_results**（戦績）：id, player_id, tournament_name, held_on (date), category（例：U18 男子シングルス）, result（例：ベスト8）
@@ -177,7 +179,9 @@ erDiagram
 | `contact_open_date(player_id)` | `make_date(grad_year - years_before_grad, month, day)`（app_settings を参照） |
 | `is_guardian_of(player_id)` | guardian_links に解除されていない行がある |
 | `is_blocked_between(a, b)` | どちらかがどちらかをブロックしている |
-| `can_recruiter_contact(recruiter_id, player_id)` | ① 認証済みリクルーター ② `now() >= contact_open_date(player)` ③ 選手が承認済み ④ ブロック関係なし ⑤（将来）`is_committed = false` |
+| `is_committed_elsewhere(recruiter_id, player_id)` | 選手が契約済みで、契約先がリクルーターの所属大学と違う |
+| `can_recruiter_contact(recruiter_id, player_id)` | ① 認証済みリクルーター ② `now() >= contact_open_date(player)` ③ 選手が承認済み ④ ブロック関係なし ⑤ `not is_committed_elsewhere(...)`（契約先の大学のリクルーターは引き続き可） |
+| `admin_set_commitment(player_id, university_id, signed_on)` / `admin_clear_commitment(player_id)` | 管理者のみ。承認済みの選手について契約を登録・取り消す。登録時は選手と保護者にモックメール |
 
 **送信ルール（要件の表をそのまま関数化）**
 
@@ -185,6 +189,8 @@ erDiagram
 | :--- | :--- | :--- |
 | 選手 → リクルーター | 送れる | 送れる |
 | 認証済みリクルーター → 選手 | 送れない（返信も不可） | 送れる |
+| 認証済みリクルーター → **他校と契約済み**の選手 | 送れない | 送れない（既存の会話への返信も不可。過去のやり取りは読める） |
+| 契約先の大学のリクルーター → 契約済みの選手 | 送れない | 送れる |
 | 未認証リクルーター → 選手 | 送れない | 送れない |
 
 > 要件では「未認証 → **未成年**は不可」とあるが、「所属大学の認証が承認済みになると選手にメッセージを送れる」とも書かれているため、**未認証リクルーターは成人の選手にも送れない**ことにする（より安全な側）。

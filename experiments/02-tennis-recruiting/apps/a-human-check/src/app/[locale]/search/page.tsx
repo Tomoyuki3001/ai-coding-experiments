@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { CommitmentBadge } from "@/components/CommitmentBadge";
 import { ContactBadge } from "@/components/ContactBadge";
 import { Alert, Badge, btn, Card, input, label, PageTitle } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
@@ -15,6 +16,7 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
   const t = await getTranslations("search");
   const tp = await getTranslations("player");
   const verified = recruiter?.verification_status === "approved";
+  const viewer = { verified, universityId: recruiter?.university_id ?? null };
 
   let q = supabase.from("player_directory").select("*");
   const gradYear = one(sp, "grad_year");
@@ -141,7 +143,8 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
                   <p className="text-xs text-gray-500">{locale === "ja" ? p.name_en : p.name_ja}</p>
                 </div>
                 <div className="flex flex-col items-end gap-1">
-                  <ContactBadge state={contactStateForList(verified, p.contact_open_date)} />
+                  <ContactBadge state={contactStateForList(viewer, p)} />
+                  <CommitmentBadge locale={locale} player={p} />
                   {watched.has(p.id!) ? <Badge color="blue">★ {t("watched")}</Badge> : null}
                 </div>
               </div>

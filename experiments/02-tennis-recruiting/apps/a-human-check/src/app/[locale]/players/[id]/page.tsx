@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { startConversation } from "@/app/[locale]/messages/actions";
+import { CommitmentBadge } from "@/components/CommitmentBadge";
 import { ContactBadge } from "@/components/ContactBadge";
 import { FollowButton } from "@/components/FollowButton";
 import { FormError } from "@/components/FormError";
@@ -71,6 +72,7 @@ export default async function PlayerProfilePage({ params, searchParams }: PagePr
             </div>
             <div className="flex flex-col items-end gap-1">
               <Badge color="green">✓ {t("verified")}</Badge>
+              <CommitmentBadge locale={locale} player={p} />
               <Badge>{p.is_minor ? t("minor") : t("adult")}</Badge>
             </div>
           </div>
@@ -159,7 +161,9 @@ export default async function PlayerProfilePage({ params, searchParams }: PagePr
                     ? tc("beforeOpenDate", { date: openDateText })
                     : contact.kind === "recruiter_not_verified"
                       ? tc("notVerifiedLong")
-                      : tc(`reason.${contact.reason}`)}
+                      : contact.kind === "committed"
+                        ? tc("committedLong")
+                        : tc(`reason.${contact.reason}`)}
                 </Alert>
               </>
             )}

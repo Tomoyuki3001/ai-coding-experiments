@@ -14,7 +14,24 @@ export function VerifiedBadge({ verified, t }: { verified: boolean; t: Dict }) {
   );
 }
 
-export function PlayerCard({ player, profile, t }: { player: PlayerRow; profile: ProfileLite; t: Dict }) {
+/** 大学と正式に契約した選手に付ける「契約済み（大学名）」バッジ */
+export function CommittedBadge({ university, t }: { university: string; t: Dict }) {
+  return <span className="badge bg-court text-white">✓ {t.profile.committedTo.replace("{university}", university)}</span>;
+}
+
+type Commitment = { university: string } | null | undefined;
+
+export function PlayerCard({
+  player,
+  profile,
+  commitment,
+  t,
+}: {
+  player: PlayerRow;
+  profile: ProfileLite;
+  commitment?: Commitment;
+  t: Dict;
+}) {
   const facts = [
     player.gender && t.player[player.gender as "male" | "female"],
     player.graduation_year && `${t.player.gradYear}: ${player.graduation_year}`,
@@ -31,6 +48,11 @@ export function PlayerCard({ player, profile, t }: { player: PlayerRow; profile:
           <span className="rounded-lg bg-ball px-2 py-1 text-sm font-bold text-court-dark">UTR {player.utr}</span>
         )}
       </div>
+      {commitment && (
+        <p className="mt-2">
+          <CommittedBadge university={commitment.university} t={t} />
+        </p>
+      )}
       <p className="mt-2 text-sm text-stone-600">{facts.join(" ・ ")}</p>
       {player.achievements && <p className="mt-1 line-clamp-2 text-sm text-stone-500">{player.achievements}</p>}
     </Link>

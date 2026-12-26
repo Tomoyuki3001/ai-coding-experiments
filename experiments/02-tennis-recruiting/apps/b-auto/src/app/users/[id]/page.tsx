@@ -62,6 +62,17 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
     }
   }
 
+  // 契約済みなら契約先の大学（承認済みの選手の契約は公開情報）
+  const commitment =
+    target.role === "player"
+      ? (await supabase.from("player_commitments").select("signed_on, universities(id, name, name_ja)").eq("player_id", id).maybeSingle()).data
+      : null;
+  const committedName = commitment?.universities
+    ? locale === "ja" && commitment.universities.name_ja
+      ? commitment.universities.name_ja
+      : commitment.universities.name
+    : null;
+
   const recruiter =
     target.role === "recruiter"
       ? (await supabase.from("recruiters").select("title, verification_status, universities(id, name, name_ja)").eq("id", id).single()).data
@@ -100,6 +111,7 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
             {player?.name_en && <span className="text-neutral-500">{player.name_en}</span>}
             <Pill tone="court">{t(`role.${target.role}`)}</Pill>
             {isMinor && <Pill tone="amber">{t("player.minor")}</Pill>}
+            {commitment && committedName && <Pill tone="emerald">{t("player.committed", { university: committedName })}</Pill>}
             {recruiter && <StatusBadge status={recruiter.verification_status} />}
           </div>
 
@@ -114,6 +126,14 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
                   </Link>
                 </>
               )}
+            </p>
+          )}
+
+          {commitment?.universities && committedName && (
+            <p className="text-sm text-emerald-800">
+              <Link href={`/universities/${commitment.universities.id}`} className="font-semibold underline">
+                {t("player.committedOn", { university: committedName, date: formatDate(commitment.signed_on, locale) })}
+              </Link>
             </p>
           )}
 
@@ -205,7 +225,7 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
           </div>
         )}
 
-        {isSelf && openDate && target.role === "player" && (
+        {isSelf && openDate && target.role === "player" && !commitment && (
           <Notice>{t("contact.selfInfo", { date: formatDate(openDate, locale) })}</Notice>
         )}
 

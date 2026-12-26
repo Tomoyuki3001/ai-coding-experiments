@@ -127,6 +127,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"player_commitments": {
+                  Row: {
+                    "created_at": string,"player_id": string,"signed_on": string | null,"university": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"player_id": string,"signed_on"?: string | null,"university": string
+                  }
+                  Update: {
+                    "created_at"?: string,"player_id"?: string,"signed_on"?: string | null,"university"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "player_commitments_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: true
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"player_profiles": {
                   Row: {
                     "achievements": string | null,"allow_unverified_contact": boolean,"backhand": string | null,"english_test": string | null,"gender": string | null,"gpa": number | null,"graduation_year": number | null,"handedness": string | null,"height_cm": number | null,"id": string,"intended_major": string | null,"is_public": boolean,"itf_ranking": number | null,"jta_ranking": string | null,"prefecture": string | null,"school": string | null,"utr": number | null,"video_url": string | null
@@ -270,6 +290,9 @@ isOneToOne: false
                            },
 "is_participant":
 { Args: { "p_conversation": string }; Returns: boolean
+                           },
+"recruiter_may_message":
+{ Args: { "p_player": string,"p_recruiter": string }; Returns: boolean
                            }
           }
           Enums: {

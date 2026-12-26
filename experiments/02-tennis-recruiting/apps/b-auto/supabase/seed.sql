@@ -13,6 +13,7 @@
 --   選手（17歳・高3・保護者あり） misaki.suzuki@player.test
 --   選手（16歳・高1・解禁前）    yamato.ito@player.test
 --   選手（審査中）           an.matsumoto@player.test
+--   選手（契約済み）         yuma.yoshida@player.test（パシフィック・コースト大学と契約）
 --   保護者                 yumi.suzuki@parent.test（鈴木美咲さんの保護者）
 --   保護者（審査中）         naoko.matsumoto@parent.test
 -- =====================================================================
@@ -260,3 +261,10 @@ insert into public.messages (sender_id, recipient_id, body, source_locale, trans
 ('00000000-0000-4000-a000-000000000205', '00000000-0000-4000-a000-000000000102',
  'はじめまして。伊藤大和です。御校のテニス部に興味があります。', 'ja',
  'Nice to meet you. I am Yamato Ito. I am interested in your tennis team.', now() - interval '5 days');
+
+-- ---------------------------------------------------------------------
+-- 契約済みの選手（吉田悠真さんはパシフィック・コースト大学と契約済み）
+-- Emily Carter（同じ大学）は引き続き連絡でき、Daniel Brooks（他大学）は新しく送れない
+-- ---------------------------------------------------------------------
+insert into public.player_commitments (player_id, university_id, signed_on, recorded_by) values
+('00000000-0000-4000-a000-000000000211', '00000000-0000-4000-a000-000000000401', '2026-11-12', null);

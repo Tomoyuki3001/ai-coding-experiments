@@ -4,7 +4,7 @@ import { requireViewer } from "@/lib/session";
 import { Empty, FlashMessage, PageTitle, Pill, StatusBadge } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
 import { formatDate, formatDateTime } from "@/lib/labels";
-import { closeReport, setGuardianStatus, setPlayerStatus, setRecruiterStatus } from "./actions";
+import { clearCommitment, closeReport, setCommitment, setGuardianStatus, setPlayerStatus, setRecruiterStatus } from "./actions";
 
 function Decide({ action, id }: { action: (fd: FormData) => Promise<void>; id: string }) {
   return (
@@ -22,13 +22,26 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const t = await getTranslations("admin");
   const locale = await getLocale();
 
-  const [{ data: players }, { data: guardians }, { data: recruiters }, { data: reports }, { data: settings }] = await Promise.all([
+  const [
+    { data: players },
+    { data: guardians },
+    { data: recruiters },
+    { data: reports },
+    { data: settings },
+    { data: commitments },
+    { data: approvedPlayers },
+    { data: universities },
+  ] = await Promise.all([
     supabase.from("players").select("id, name_ja, name_en, birth_date, grad_year, id_document_path, verification_status").eq("verification_status", "under_review"),
     supabase.from("guardian_links").select("id, player_id, guardian_id, guardian_email, status, id_document_path").eq("status", "under_review"),
     supabase.from("recruiters").select("id, official_email, title, verification_status, universities(name), profiles(display_name)").eq("verification_status", "under_review"),
     supabase.from("reports").select("id, reason, created_at, reporter_id, target_id").eq("status", "open").order("created_at"),
     supabase.from("app_settings").select("*").single(),
+    supabase.from("player_commitments").select("player_id, signed_on, universities(name, name_ja), players(name_ja, name_en)").order("signed_on", { ascending: false }),
+    supabase.from("players").select("id, name_ja, name_en, grad_year").eq("verification_status", "approved").order("name_en"),
+    supabase.from("universities").select("id, name, name_ja").order("name"),
   ]);
+  const univName = (u: { name: string; name_ja: string | null } | null) => (u ? (locale === "ja" && u.name_ja ? u.name_ja : u.name) : "");
 
   // 関係者の名前と、選手ごとの保護者の状態
   const ids = [
@@ -165,6 +178,63 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           </ul>
         ) : (
           <Empty>{t("nothing")}</Empty>
+        )}
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-bold">{t("commitments")}</h2>
+        <p className="text-xs text-neutral-500">{t("commitmentsSub")}</p>
+        <form action={setCommitment} className="flex flex-wrap items-end gap-2 text-sm">
+          <label className="space-y-1">
+            <span className="block text-xs text-neutral-500">{t("player")}</span>
+            <select name="player_id" required className="input" defaultValue="">
+              <option value="" disabled>{t("selectPlayer")}</option>
+              {(approvedPlayers ?? []).map((p) => (
+                <option key={p.id} value={p.id}>{p.name_ja} / {p.name_en} ({p.grad_year})</option>
+              ))}
+            </select>
+          </label>
+          <label className="space-y-1">
+            <span className="block text-xs text-neutral-500">{t("university")}</span>
+            <select name="university_id" required className="input" defaultValue="">
+              <option value="" disabled>{t("selectUniversity")}</option>
+              {(universities ?? []).map((u) => (
+                <option key={u.id} value={u.id}>{univName(u)}</option>
+              ))}
+            </select>
+          </label>
+          <label className="space-y-1">
+            <span className="block text-xs text-neutral-500">{t("signedOn")}</span>
+            <input type="date" name="signed_on" required className="input" />
+          </label>
+          <SubmitButton className="btn-primary">{t("register")}</SubmitButton>
+        </form>
+        {commitments && commitments.length > 0 ? (
+          <table className="w-full text-sm">
+            <thead className="text-left text-xs text-neutral-500">
+              <tr><th>{t("player")}</th><th>{t("university")}</th><th>{t("signedOn")}</th><th /></tr>
+            </thead>
+            <tbody>
+              {commitments.map((c) => (
+                <tr key={c.player_id} className="border-t border-neutral-100">
+                  <td className="py-2">
+                    <Link href={`/users/${c.player_id}`} className="font-semibold hover:text-court">{c.players?.name_ja}</Link>
+                    <span className="ml-1 text-xs text-neutral-500">{c.players?.name_en}</span>
+                  </td>
+                  <td>{univName(c.universities)}</td>
+                  <td>{formatDate(c.signed_on, locale)}</td>
+                  <td>
+                    <form action={clearCommitment}>
+                      <input type="hidden" name="player_id" value={c.player_id} />
+                      <SubmitButton className="btn-secondary !py-1">{t("cancelCommitment")}</SubmitButton>
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <Empty>{t("noCommitments")}</Empty>
         )}
       </section>
 

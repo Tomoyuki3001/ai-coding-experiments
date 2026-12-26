@@ -88,6 +88,8 @@
     "demoPlayerAdult": "選手（18歳・高3）",
     "demoPlayerMinor": "選手（17歳・高3・保護者あり）",
     "demoPlayerBeforeContact": "選手（16歳・高1・連絡解禁前）",
+    "demoPlayerCommitted": "選手（パシフィック・コースト大学と契約済み）",
+    "demoRecruiterOther": "リクルーター（認証済み・レイクショア州立大学）",
     "demoParent": "保護者（鈴木美咲さんの母）",
     "demoAdmin": "管理者",
     "signupTitle": "新規登録",
@@ -173,11 +175,22 @@
     "eiken": "英検",
     "bio": "自己紹介",
     "minor": "未成年",
-    "classOf": "{year}年卒"
+    "classOf": "{year}年卒",
+    "committed": "契約済み（{university}）",
+    "committedOn": "{date} に {university} と契約"
   },
-  "gender": { "male": "男子", "female": "女子" },
-  "schoolLevel": { "high_school": "高校生", "university": "大学生" },
-  "handedness": { "right": "右利き", "left": "左利き" },
+  "gender": {
+    "male": "男子",
+    "female": "女子"
+  },
+  "schoolLevel": {
+    "high_school": "高校生",
+    "university": "大学生"
+  },
+  "handedness": {
+    "right": "右利き",
+    "left": "左利き"
+  },
   "playStyle": {
     "aggressive_baseliner": "攻撃的ベースライナー",
     "counter_puncher": "カウンターパンチャー",
@@ -223,7 +236,9 @@
     "playerNote": "選手からはいつでも連絡できます。ただし、リクルーターからの返信は解禁日以降になります。",
     "guardianCanRead": "このやり取りは、選手の保護者も閲覧できます。",
     "selfInfo": "リクルーターからあなたへの連絡は {date} から可能になります。",
-    "playerBefore": "リクルーターからの返信は {date} 以降になります（NCAA の規定）。"
+    "playerBefore": "リクルーターからの返信は {date} 以降になります（NCAA の規定）。",
+    "reason_player_committed": "この選手は他の大学と契約済みのため、新しいメッセージは送れません。",
+    "committedNoReply": "あなたは {university} と契約済みのため、他の大学のリクルーターはこのメッセージに返信できません。"
   },
   "watchlist": {
     "title": "ウォッチリスト",
@@ -375,7 +390,16 @@
     "close": "対応済みにする",
     "contactRule": "連絡解禁日のルール",
     "contactRuleBody": "卒業予定年の {years} 年前の {month}月{day}日から、リクルーターが選手に連絡できます。",
-    "contactRuleExample": "例：2029年卒業の選手 → {date} から"
+    "contactRuleExample": "例：2029年卒業の選手 → {date} から",
+    "commitments": "契約の登録",
+    "commitmentsSub": "奨学金契約への署名などを確認したら登録します。登録すると、契約した大学以外のリクルーターは選手に新しいメッセージを送れなくなります（データベース側で拒否します）。",
+    "player": "選手",
+    "signedOn": "署名日",
+    "register": "登録する",
+    "cancelCommitment": "取り消す",
+    "noCommitments": "契約済みの選手はいません。",
+    "selectPlayer": "選手を選ぶ",
+    "selectUniversity": "大学を選ぶ"
   },
   "mailbox": {
     "title": "開発用メールボックス",
