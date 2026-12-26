@@ -72,7 +72,7 @@
         "try": "Write to a coach. You can write any time, but the coach can't reply until the contact date."
       },
       "guardian": {
-        "name": "Her guardian",
+        "name": "Her parent or guardian",
         "try": "Read your child's conversations with coaches. You can only read, not write."
       },
       "adult": {
