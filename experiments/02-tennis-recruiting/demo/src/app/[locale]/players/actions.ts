@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "@/i18n/navigation";
-import { optStr, str } from "@/lib/form";
+import { str } from "@/lib/form";
 import { createClient } from "@/lib/supabase/server";
 
 export async function toggleWatchlist(form: FormData) {
@@ -19,9 +19,21 @@ export async function toggleWatchlist(form: FormData) {
   } else {
     const { error } = await supabase
       .from("watchlist_items")
-      .upsert({ recruiter_id: user.id, player_id: playerId, note: optStr(form, "note") });
-    if (error) return redirect({ href: `/players/${playerId}?error=not_allowed`, locale });
+      .insert({ recruiter_id: user.id, player_id: playerId });
+    // 23505：ほかの人が先に入れていた（共有アカウントなので起こる）
+    if (error && error.code !== "23505") return redirect({ href: `/players/${playerId}?error=not_allowed`, locale });
   }
   revalidatePath(`/${locale}/players/${playerId}`);
   redirect({ href: `/players/${playerId}`, locale });
+}
+
+export async function removeFromWatchlist(form: FormData) {
+  const locale = str(form, "locale") || "ja";
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return redirect({ href: "/login", locale });
+  await supabase.from("watchlist_items").delete().eq("recruiter_id", user.id).eq("player_id", str(form, "player_id"));
+  redirect({ href: "/watchlist", locale });
 }

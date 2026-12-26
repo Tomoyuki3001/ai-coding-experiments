@@ -1,15 +1,12 @@
 import { getFormatter, getTranslations } from "next-intl/server";
-import { FormError } from "@/components/FormError";
-import { IdUploadForm } from "@/components/IdUploadForm";
 import { StatusBadge } from "@/components/StatusBadge";
-import { Alert, Badge, Card, PageTitle } from "@/components/ui";
+import { Badge, Card, PageTitle } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { requireSession } from "@/lib/session";
 import { paren } from "@/lib/format";
 
-export default async function GuardianDashboardPage({ params, searchParams }: PageProps<"/[locale]/guardian">) {
+export default async function GuardianDashboardPage({ params }: PageProps<"/[locale]/guardian">) {
   const { locale } = await params;
-  const { error, done } = await searchParams;
   const { supabase, userId } = await requireSession(locale, ["guardian"]);
   const t = await getTranslations("guardian");
   const format = await getFormatter();
@@ -33,13 +30,10 @@ export default async function GuardianDashboardPage({ params, searchParams }: Pa
     ),
   );
   const latestDoc = docs?.[0];
-  const needsDoc = !latestDoc || latestDoc.status === "rejected";
 
   return (
     <div className="space-y-5">
       <PageTitle sub={t("sub")}>{t("title")}</PageTitle>
-      <FormError code={error} />
-      {done ? <Alert tone="success">{t("uploaded")}</Alert> : null}
 
       <Card>
         <h2 className="font-semibold">{t("yourId")}</h2>
@@ -48,12 +42,6 @@ export default async function GuardianDashboardPage({ params, searchParams }: Pa
             <StatusBadge status={latestDoc.status} />{" "}
             <span className="text-gray-600">{format.dateTime(new Date(latestDoc.uploaded_at), { dateStyle: "medium" })}</span>
           </p>
-        ) : null}
-        {needsDoc ? (
-          <div className="mt-3">
-            <p className="mb-3 text-sm text-gray-600">{t("idBody")}</p>
-            <IdUploadForm locale={locale} returnTo="/guardian" />
-          </div>
         ) : null}
       </Card>
 

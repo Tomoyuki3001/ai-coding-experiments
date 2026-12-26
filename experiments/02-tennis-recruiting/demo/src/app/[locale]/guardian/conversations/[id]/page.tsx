@@ -5,9 +5,8 @@ import { Alert, Card, PageTitle } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { requireSession } from "@/lib/session";
 
-export default async function GuardianConversationPage({ params, searchParams }: PageProps<"/[locale]/guardian/conversations/[id]">) {
+export default async function GuardianConversationPage({ params }: PageProps<"/[locale]/guardian/conversations/[id]">) {
   const { locale, id } = await params;
-  const { reported } = await searchParams;
   const { supabase, userId } = await requireSession(locale, ["guardian"]);
   const t = await getTranslations("guardian");
 
@@ -25,9 +24,8 @@ export default async function GuardianConversationPage({ params, searchParams }:
       <Link href="/guardian" className="text-sm text-brand underline">← {t("back")}</Link>
       <PageTitle sub={`${names[conv.player_id]} ⇔ ${names[conv.recruiter_id]}`}>{t("conversationTitle")}</PageTitle>
       <Alert>{t("readOnly")}</Alert>
-      {reported ? <Alert tone="success">{t("reported")}</Alert> : null}
       <Card>
-        <MessageList messages={messages ?? []} names={names} selfId={userId} viewerLocale={locale} reportReturnTo={`/guardian/conversations/${id}`} />
+        <MessageList messages={messages ?? []} names={names} selfId={userId} viewerLocale={locale} />
       </Card>
     </div>
   );

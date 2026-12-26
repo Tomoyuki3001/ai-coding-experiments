@@ -101,6 +101,20 @@ isOneToOne: false
       referencedColumns: ["profile_id"]
     }
                   ]
+                },"demo_phrases": {
+                  Row: {
+                    "body": string,"lang": Database["public"]['Enums']["ui_locale"],"sender_role": Database["public"]['Enums']["user_role"],"sort": number,"translated_body": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"lang": Database["public"]['Enums']["ui_locale"],"sender_role": Database["public"]['Enums']["user_role"],"sort": number,"translated_body": string
+                  }
+                  Update: {
+                    "body"?: string,"lang"?: Database["public"]['Enums']["ui_locale"],"sender_role"?: Database["public"]['Enums']["user_role"],"sort"?: number,"translated_body"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"event_participants": {
                   Row: {
                     "created_at": string,"event_id": string,"player_id": string
@@ -313,7 +327,7 @@ isOneToOne: false
                   }
                   ComputedFields: never
                   Insert: {
-                    "body": string,"body_lang": Database["public"]['Enums']["ui_locale"],"conversation_id": string,"created_at"?: string,"id"?: string,"sender_id"?: string,"translated_body"?: string | null
+                    "body": string,"body_lang"?: Database["public"]['Enums']["ui_locale"],"conversation_id": string,"created_at"?: string,"id"?: string,"sender_id"?: string,"translated_body"?: string | null
                   }
                   Update: {
                     "body"?: string,"body_lang"?: Database["public"]['Enums']["ui_locale"],"conversation_id"?: string,"created_at"?: string,"id"?: string,"sender_id"?: string,"translated_body"?: string | null

@@ -54,7 +54,7 @@ export function homePathFor(role: Role): string {
     case "guardian":
       return "/guardian";
     case "admin":
-      return "/admin/verifications";
+      return "/";
   }
 }
 

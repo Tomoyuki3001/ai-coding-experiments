@@ -6,6 +6,7 @@ import { str } from "@/lib/form";
 
 export async function signOut(form: FormData) {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  // 共有アカウントなので、ほかの人のログインは切らない
+  await supabase.auth.signOut({ scope: "local" });
   redirect({ href: "/", locale: str(form, "locale") || "ja" });
 }

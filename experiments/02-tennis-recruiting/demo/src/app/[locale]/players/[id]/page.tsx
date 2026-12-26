@@ -3,12 +3,9 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { startConversation } from "@/app/[locale]/messages/actions";
 import { CommitmentBadge } from "@/components/CommitmentBadge";
 import { ContactBadge } from "@/components/ContactBadge";
-import { FollowButton } from "@/components/FollowButton";
 import { FormError } from "@/components/FormError";
 import { PostCard } from "@/components/PostCard";
-import { ReportMenu } from "@/components/ReportMenu";
-import { Alert, Badge, btn, btnSecondary, Card, input } from "@/components/ui";
-import { Link } from "@/i18n/navigation";
+import { Alert, Badge, btn, btnSecondary, Card } from "@/components/ui";
 import { contactStateFromReason } from "@/lib/contact";
 import { usGrade } from "@/lib/school";
 import { requireSession } from "@/lib/session";
@@ -17,7 +14,7 @@ import { paren } from "@/lib/format";
 
 export default async function PlayerProfilePage({ params, searchParams }: PageProps<"/[locale]/players/[id]">) {
   const { locale, id } = await params;
-  const { error, reported } = await searchParams;
+  const { error } = await searchParams;
   const { supabase, profile, userId } = await requireSession(locale);
   const t = await getTranslations("player");
   const tc = await getTranslations("contact");
@@ -36,14 +33,11 @@ export default async function PlayerProfilePage({ params, searchParams }: PagePr
       ? supabase.from("conversations").select("id").eq("player_id", id).eq("recruiter_id", userId).maybeSingle()
       : Promise.resolve({ data: null }),
   ]);
-  const isSelf = id === userId;
-  const [{ data: myFollow }, { count: followerCount }, { data: postRows }] = await Promise.all([
-    supabase.from("follows").select("followee_id").eq("follower_id", userId).eq("followee_id", id).maybeSingle(),
+  const [{ count: followerCount }, { data: postRows }] = await Promise.all([
     supabase.from("follows").select("*", { count: "exact", head: true }).eq("followee_id", id),
     supabase.from("posts").select("id, body, created_at, video_url, author_id").eq("author_id", id).order("created_at", { ascending: false }).limit(10),
   ]);
   const ts = await getTranslations("social");
-  const returnTo = `/players/${id}`;
   const contact = contactStateFromReason(reason as string | null, p.contact_open_date);
   const openDateText = p.contact_open_date
     ? format.dateTime(new Date(p.contact_open_date + "T00:00:00"), { dateStyle: "long" })
@@ -111,9 +105,6 @@ export default async function PlayerProfilePage({ params, searchParams }: PagePr
           <PostCard
             key={post.id}
             post={{ ...post, author_name: name ?? "", author_role: "player" }}
-            locale={locale}
-            selfId={userId}
-            returnTo={returnTo}
           />
         ))}
 
@@ -131,16 +122,7 @@ export default async function PlayerProfilePage({ params, searchParams }: PagePr
 
       <div className="space-y-5">
         <Card>
-          {reported ? <Alert tone="success">{ts("reported")}</Alert> : null}
-          <p className="mb-3 text-sm text-gray-600">{ts("followers", { n: followerCount ?? 0 })}</p>
-          {isSelf ? (
-            <Link href="/me/profile" className={`${btnSecondary} w-full`}>{ts("editProfile")}</Link>
-          ) : (
-            <div className="space-y-3">
-              <FollowButton locale={locale} targetId={id} following={!!myFollow} returnTo={returnTo} />
-              <ReportMenu locale={locale} targetType="profile" targetId={id} blockUserId={id} returnTo={returnTo} />
-            </div>
-          )}
+          <p className="text-sm text-gray-600">{ts("followers", { n: followerCount ?? 0 })}</p>
         </Card>
         {isRecruiter ? (
           <Card>
@@ -173,7 +155,7 @@ export default async function PlayerProfilePage({ params, searchParams }: PagePr
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="player_id" value={id} />
               <input type="hidden" name="mode" value={watch ? "remove" : "add"} />
-              {!watch ? <input className={input} name="note" placeholder={t("notePlaceholder")} /> : <p className="text-sm text-gray-600">📝 {watch.note ?? ""}</p>}
+              {watch?.note ? <p className="text-sm text-gray-600">📝 {watch.note}</p> : null}
               <button className={`${btnSecondary} w-full`}>{watch ? `★ ${t("unwatch")}` : `☆ ${t("watch")}`}</button>
             </form>
           </Card>

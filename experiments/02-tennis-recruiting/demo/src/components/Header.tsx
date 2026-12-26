@@ -12,9 +12,6 @@ const navByRole: Record<Role, { href: string; key: string }[]> = {
     { href: "/universities", key: "universities" },
     { href: "/events", key: "events" },
     { href: "/messages", key: "messages" },
-    { href: "/me/profile", key: "profile" },
-    { href: "/onboarding", key: "verification" },
-    { href: "/settings", key: "settings" },
   ],
   recruiter: [
     { href: "/home", key: "home" },
@@ -23,20 +20,11 @@ const navByRole: Record<Role, { href: string; key: string }[]> = {
     { href: "/events", key: "events" },
     { href: "/universities", key: "universities" },
     { href: "/messages", key: "messages" },
-    { href: "/onboarding", key: "verification" },
-    { href: "/settings", key: "settings" },
   ],
   guardian: [
     { href: "/guardian", key: "guardian" },
-    { href: "/settings", key: "settings" },
   ],
-  admin: [
-    { href: "/admin/verifications", key: "adminVerifications" },
-    { href: "/admin/commitments", key: "adminCommitments" },
-    { href: "/admin/reports", key: "adminReports" },
-    { href: "/admin/settings", key: "adminSettings" },
-    { href: "/dev/mailbox", key: "mailbox" },
-  ],
+  admin: [], // 公開デモには管理者の画面がない
 };
 
 export async function Header() {
@@ -75,14 +63,9 @@ export async function Header() {
               </form>
             </>
           ) : (
-            <>
-              <Link href="/login" className="hover:underline">
-                {t("login")}
-              </Link>
-              <Link href="/signup" className="rounded bg-white px-2 py-1 font-medium text-brand">
-                {t("signup")}
-              </Link>
-            </>
+            <Link href="/login" className="rounded bg-white px-2 py-1 font-medium text-brand">
+              {t("tryDemo")}
+            </Link>
           )}
         </div>
       </div>

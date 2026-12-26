@@ -1,19 +1,16 @@
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { toggleEventParticipation, toggleEventSave } from "@/app/[locale]/social-actions";
 import { CommitmentBadge } from "@/components/CommitmentBadge";
 import { ContactBadge } from "@/components/ContactBadge";
-import { FormError } from "@/components/FormError";
-import { Alert, btn, btnSecondary, Card } from "@/components/ui";
+import { Badge, Card } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { contactStateForList } from "@/lib/contact";
 import { paren } from "@/lib/format";
 import { requireSession } from "@/lib/session";
 
-export default async function EventPage({ params, searchParams }: PageProps<"/[locale]/events/[id]">) {
+export default async function EventPage({ params }: PageProps<"/[locale]/events/[id]">) {
   const { locale, id } = await params;
-  const { error } = await searchParams;
-  const { supabase, userId, profile, player, recruiter } = await requireSession(locale);
+  const { supabase, userId, profile, recruiter } = await requireSession(locale);
   const t = await getTranslations("events");
   const tp = await getTranslations("player");
   const format = await getFormatter();
@@ -38,7 +35,6 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[l
   return (
     <div className="space-y-5">
       <Link href="/events" className="text-sm text-brand underline">← {t("back")}</Link>
-      <FormError code={error} />
       <Card>
         <p className="text-sm font-medium text-brand">
           {format.dateTimeRange(new Date(e.starts_at), new Date(e.ends_at), { dateStyle: "long", timeStyle: "short" })}
@@ -47,19 +43,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[l
         <p className="mt-2 text-sm text-gray-700">{t("organizer")}: {e.organizer_name}</p>
         <p className="text-sm text-gray-700">📍 {e.venue}{paren(locale, e.city)}</p>
         {description ? <p className="mt-4 whitespace-pre-wrap text-sm">{description}</p> : null}
-        {profile.role === "player" ? (
-          player?.verification_status === "approved" ? (
-            <form action={toggleEventParticipation} className="mt-4">
-              <input type="hidden" name="locale" value={locale} />
-              <input type="hidden" name="event_id" value={id} />
-              <input type="hidden" name="mode" value={joined ? "leave" : "join"} />
-              <button className={joined ? btnSecondary : btn}>{joined ? t("leave") : t("join")}</button>
-              <p className="mt-2 text-xs text-gray-500">{t("joinNote")}</p>
-            </form>
-          ) : (
-            <div className="mt-4"><Alert tone="warning">{t("joinNeedsApproval")}</Alert></div>
-          )
-        ) : null}
+        {joined ? <p className="mt-4"><Badge color="green">✓ {t("joined")}</Badge></p> : null}
       </Card>
 
       <Card>
@@ -80,15 +64,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[l
                 <div className="flex items-center gap-2">
                   <ContactBadge state={contactStateForList(viewer, p)} />
                   <CommitmentBadge locale={locale} player={p} />
-                  <form action={toggleEventSave}>
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="event_id" value={id} />
-                    <input type="hidden" name="player_id" value={p.id!} />
-                    <input type="hidden" name="mode" value={savedSet.has(p.id!) ? "remove" : "save"} />
-                    <button className={savedSet.has(p.id!) ? btn : btnSecondary}>
-                      {savedSet.has(p.id!) ? `★ ${t("interested")}` : `☆ ${t("markInterested")}`}
-                    </button>
-                  </form>
+                  {savedSet.has(p.id!) ? <Badge>★ {t("interested")}</Badge> : null}
                 </div>
               ) : null}
             </li>

@@ -1,8 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { createPost } from "@/app/[locale]/social-actions";
-import { FormError } from "@/components/FormError";
 import { PostCard, type PostView } from "@/components/PostCard";
-import { Alert, btn, Card, input, PageTitle } from "@/components/ui";
+import { Card, PageTitle } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { requireSession } from "@/lib/session";
 
@@ -10,7 +8,7 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
   const { locale } = await params;
   const sp = await searchParams;
   const tab = sp.tab === "all" ? "all" : "following";
-  const { supabase, userId, profile, player } = await requireSession(locale, ["player", "recruiter"]);
+  const { supabase, userId, profile } = await requireSession(locale, ["player", "recruiter"]);
   const t = await getTranslations("home");
 
   const { data: follows } = await supabase.from("follows").select("followee_id").eq("follower_id", userId);
@@ -33,34 +31,15 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
     author_role: r.profiles?.role ?? "player",
   }));
 
-  const canPost = profile.role === "recruiter" || player?.verification_status === "approved";
   const { data: newPlayers } =
     profile.role === "recruiter"
       ? await supabase.from("player_directory").select("id, name_ja, name_en, utr, grad_year").order("verified_at", { ascending: false }).limit(5)
       : { data: null };
-  const returnTo = `/home?tab=${tab}`;
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <div className="space-y-4 lg:col-span-2">
         <PageTitle sub={t("sub")}>{t("title")}</PageTitle>
-        <FormError code={sp.error} />
-        {sp.reported ? <Alert tone="success">{t("reported")}</Alert> : null}
-
-        {canPost ? (
-          <Card>
-            <form action={createPost} className="space-y-3">
-              <input type="hidden" name="locale" value={locale} />
-              <textarea className={input} name="body" rows={3} maxLength={2000} required placeholder={t("placeholder")} />
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <input className={input} name="video_url" type="url" placeholder={t("videoPlaceholder")} />
-                <button className={btn}>{t("post")}</button>
-              </div>
-            </form>
-          </Card>
-        ) : (
-          <Alert tone="warning">{t("cannotPost")}</Alert>
-        )}
 
         <div className="flex gap-4 border-b border-gray-200 text-sm">
           {(["following", "all"] as const).map((k) => (
@@ -75,7 +54,7 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
         </div>
         {posts.length === 0 ? <p className="text-sm text-gray-500">{t("empty")}</p> : null}
         {posts.map((p) => (
-          <PostCard key={p.id} post={p} locale={locale} selfId={userId} returnTo={returnTo} />
+          <PostCard key={p.id} post={p} />
         ))}
       </div>
 
@@ -101,7 +80,6 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
             <ul className="space-y-1 text-sm">
               <li><Link href="/universities" className="text-brand underline">{t("findUniversities")}</Link></li>
               <li><Link href="/events" className="text-brand underline">{t("findEvents")}</Link></li>
-              <li><Link href="/me/profile" className="text-brand underline">{t("editProfile")}</Link></li>
             </ul>
           </Card>
         )}

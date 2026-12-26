@@ -3,7 +3,6 @@
 import { redirect } from "@/i18n/navigation";
 import { str } from "@/lib/form";
 import { createClient } from "@/lib/supabase/server";
-import { detectLang, translate } from "@/lib/translate";
 
 // 会話を開く（なければ作る）。リクルーターから作れるかは RLS が判定する
 export async function startConversation(form: FormData) {
@@ -35,20 +34,16 @@ export async function startConversation(form: FormData) {
   redirect({ href: `/messages/${data.id}`, locale });
 }
 
-// メッセージ送信。翻訳はモック。送れるかどうかは RLS が判定する
+// メッセージ送信。送れる文は demo_phrases にあるものだけで、言語と翻訳は DB が入れる。
+// 送れるかどうか（連絡解禁日など）は RLS が判定する
 export async function sendMessage(form: FormData) {
   const locale = str(form, "locale") || "ja";
   const conversationId = str(form, "conversation_id");
   const body = str(form, "body");
-  if (!body || body.length > 4000) return redirect({ href: `/messages/${conversationId}?error=invalid_input`, locale });
-
-  const lang = detectLang(body);
   const supabase = await createClient();
   const { error } = await supabase.from("messages").insert({
     conversation_id: conversationId,
     body,
-    body_lang: lang,
-    translated_body: await translate(body, lang),
   });
   if (error) return redirect({ href: `/messages/${conversationId}?error=not_allowed`, locale });
   redirect({ href: `/messages/${conversationId}`, locale });

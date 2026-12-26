@@ -1,5 +1,5 @@
 {
-  "name": "tennis-sns",
+  "name": "tennis-demo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:rls": "docker exec -i supabase_db_tennis-sns-2 psql -U postgres -q -f - < supabase/tests/rls_test.sql",
-    "db:reset": "supabase db reset",
+    "test:demo": "node tests/public-demo.mjs",
     "db:start": "supabase start",
     "db:types": "supabase gen types typescript --local > src/lib/database.types.ts"
   },

@@ -1,12 +1,16 @@
 -- =====================================================================
--- ダミーデータ（ローカル専用）
--- すべてのデモアカウントのパスワード：password123
--- 大学・人物はすべて架空です。
+-- 公開デモの見本データ。大学・人物はすべて架空です。
+-- 公開しているデモのアカウント（下の demo_logins）だけが password123 でログインできます。
+-- 誰でも使える前提の値で、秘密ではありません。守りは migrations の public_demo が行います。
+-- それ以外のアカウントは、誰も知らないランダムなパスワードです。
 -- =====================================================================
 
 -- ---------- 補助関数（seed 実行中だけ使う） ----------
 create or replace function pg_temp.seed_user(uid uuid, email text, meta jsonb, app_meta jsonb default '{}'::jsonb)
 returns void language plpgsql as $$
+declare
+  demo_logins text[] := array['coach.miller@pcu.example', 'd.kim@cascade.example', 'player04@demo.example', 'player16@demo.example', 'guardian16@demo.example'];
+  pw text := case when email = any (demo_logins) then 'password123' else gen_random_uuid()::text || gen_random_uuid()::text end;
 begin
   insert into auth.users (
     instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -14,7 +18,7 @@ begin
     confirmation_token, email_change, email_change_token_new, recovery_token
   ) values (
     '00000000-0000-0000-0000-000000000000', uid, 'authenticated', 'authenticated', email,
-    extensions.crypt('password123', extensions.gen_salt('bf')), now(),
+    extensions.crypt(pw, extensions.gen_salt('bf', 10)), now(),
     '{"provider":"email","providers":["email"]}'::jsonb || app_meta, meta, now(), now(),
     '', '', '', ''
   );
@@ -26,35 +30,35 @@ end $$;
 
 -- ---------- 大学（架空） ----------
 insert into public.universities (id, name, name_ja, division, conference, state, city, email_domains, website, description_en, description_ja, roster_needs) values
-('10000000-0000-0000-0000-000000000001', 'Pacific Coast University', 'パシフィック・コースト大学', 'NCAA D1', 'West Coast Athletic', 'CA', 'San Diego', '{pcu.edu}', 'https://example.com/pcu',
+('10000000-0000-0000-0000-000000000001', 'Pacific Coast University', 'パシフィック・コースト大学', 'NCAA D1', 'West Coast Athletic', 'CA', 'San Diego', '{pcu.example}', 'https://example.com/pcu',
  'A research university by the ocean with a nationally ranked tennis program.', '海沿いの研究大学。全米ランキング常連のテニス部があります。', 'Left-handed all-court players, UTR 11+'),
-('10000000-0000-0000-0000-000000000002', 'Great Lakes State University', 'グレートレイクス州立大学', 'NCAA D1', 'Midwest Ten', 'MI', 'Ann Harbor', '{glsu.edu}', 'https://example.com/glsu',
+('10000000-0000-0000-0000-000000000002', 'Great Lakes State University', 'グレートレイクス州立大学', 'NCAA D1', 'Midwest Ten', 'MI', 'Ann Harbor', '{glsu.example}', 'https://example.com/glsu',
  'Strong academics and indoor tennis facilities for year-round training.', '学業の評価が高く、通年練習できる室内コートがあります。', 'Aggressive baseliners with strong academics (GPA 3.5+)'),
-('10000000-0000-0000-0000-000000000003', 'Desert Sun University', 'デザートサン大学', 'NCAA D1', 'Southwest Athletic', 'AZ', 'Tempe Valley', '{dsu.edu}', 'https://example.com/dsu',
+('10000000-0000-0000-0000-000000000003', 'Desert Sun University', 'デザートサン大学', 'NCAA D1', 'Southwest Athletic', 'AZ', 'Tempe Valley', '{dsu.example}', 'https://example.com/dsu',
  'Sunny weather, outdoor hard courts and a growing international roster.', '晴天が多く屋外ハードコート中心。留学生が増えています。', 'International players, doubles specialists'),
-('10000000-0000-0000-0000-000000000004', 'Blue Ridge College', 'ブルーリッジ・カレッジ', 'NCAA D2', 'Appalachian', 'NC', 'Ashford', '{blueridge.edu}', 'https://example.com/brc',
+('10000000-0000-0000-0000-000000000004', 'Blue Ridge College', 'ブルーリッジ・カレッジ', 'NCAA D2', 'Appalachian', 'NC', 'Ashford', '{blueridge.example}', 'https://example.com/brc',
  'A small college focused on student-athlete development.', '学生アスリートの成長に力を入れる小規模校。', 'Counter punchers, UTR 9-11'),
-('10000000-0000-0000-0000-000000000005', 'Lone Star Tech', 'ローンスター工科大学', 'NCAA D1', 'Texas Plains', 'TX', 'Lubbock Springs', '{lstech.edu}', 'https://example.com/lst',
+('10000000-0000-0000-0000-000000000005', 'Lone Star Tech', 'ローンスター工科大学', 'NCAA D1', 'Texas Plains', 'TX', 'Lubbock Springs', '{lstech.example}', 'https://example.com/lst',
  'Engineering-focused university with a competitive men''s and women''s tennis team.', '工学系の大学。男女とも競争力のあるテニス部。', 'Serve-and-volley players'),
-('10000000-0000-0000-0000-000000000006', 'New England Liberal Arts College', 'ニューイングランド・リベラルアーツ・カレッジ', 'NCAA D3', 'Colonial Coast', 'MA', 'Northfield', '{nelac.edu}', 'https://example.com/nelac',
+('10000000-0000-0000-0000-000000000006', 'New England Liberal Arts College', 'ニューイングランド・リベラルアーツ・カレッジ', 'NCAA D3', 'Colonial Coast', 'MA', 'Northfield', '{nelac.example}', 'https://example.com/nelac',
  'Top liberal arts academics with a supportive tennis community.', 'リベラルアーツの名門。温かいテニス部です。', 'Students with TOEFL 100+'),
-('10000000-0000-0000-0000-000000000007', 'Florida Gulf University', 'フロリダ・ガルフ大学', 'NCAA D2', 'Sunshine', 'FL', 'Port Myers', '{fgu.edu}', 'https://example.com/fgu',
+('10000000-0000-0000-0000-000000000007', 'Florida Gulf University', 'フロリダ・ガルフ大学', 'NCAA D2', 'Sunshine', 'FL', 'Port Myers', '{fgu.example}', 'https://example.com/fgu',
  'Year-round outdoor tennis on the Gulf Coast.', 'メキシコ湾沿いで一年中屋外でプレーできます。', 'All-court players, UTR 10+'),
-('10000000-0000-0000-0000-000000000008', 'Cascade Mountain University', 'カスケード・マウンテン大学', 'NAIA', 'Northwest', 'WA', 'Evergreen', '{cmu-wa.edu}', 'https://example.com/cmu',
+('10000000-0000-0000-0000-000000000008', 'Cascade Mountain University', 'カスケード・マウンテン大学', 'NAIA', 'Northwest', 'WA', 'Evergreen', '{cascade.example}', 'https://example.com/cmu',
  'NAIA program that recently started recruiting in Japan.', '最近日本からの選手のスカウトを始めた NAIA の大学。', 'First Japanese recruits welcome');
 
 -- ---------- 管理者 ----------
-select pg_temp.seed_user('00000000-0000-0000-0000-00000000a001', 'admin@demo.local',
+select pg_temp.seed_user('00000000-0000-0000-0000-00000000a001', 'admin@demo.example',
   '{"display_name":"審査担当（Admin）","locale":"ja"}', '{"seed_admin":true}');
 
 -- ---------- リクルーター ----------
-select pg_temp.seed_user('20000000-0000-0000-0000-000000000001', 'coach.miller@pcu.edu',
+select pg_temp.seed_user('20000000-0000-0000-0000-000000000001', 'coach.miller@pcu.example',
   '{"role":"recruiter","display_name":"Sarah Miller","title":"Head Coach","university_id":"10000000-0000-0000-0000-000000000001","locale":"en"}');
-select pg_temp.seed_user('20000000-0000-0000-0000-000000000002', 'j.carter@glsu.edu',
+select pg_temp.seed_user('20000000-0000-0000-0000-000000000002', 'j.carter@glsu.example',
   '{"role":"recruiter","display_name":"James Carter","title":"Assistant Coach","university_id":"10000000-0000-0000-0000-000000000002","locale":"en"}');
-select pg_temp.seed_user('20000000-0000-0000-0000-000000000003', 'm.lopez@dsu.edu',
+select pg_temp.seed_user('20000000-0000-0000-0000-000000000003', 'm.lopez@dsu.example',
   '{"role":"recruiter","display_name":"Maria Lopez","title":"Head Coach","university_id":"10000000-0000-0000-0000-000000000003","locale":"en"}');
-select pg_temp.seed_user('20000000-0000-0000-0000-000000000004', 'd.kim@cmu-wa.edu',
+select pg_temp.seed_user('20000000-0000-0000-0000-000000000004', 'd.kim@cascade.example',
   '{"role":"recruiter","display_name":"Daniel Kim","title":"Head Coach","university_id":"10000000-0000-0000-0000-000000000008","locale":"en"}');
 
 update public.recruiters set verification_status = 'approved', verified_at = now()
@@ -89,7 +93,7 @@ begin
     -- 高校卒業年の前年の誕生日（4月〜翌3月生まれ）
     bdate := make_date(gy - 19, 4 + (i % 9), 1 + (i % 27));
 
-    perform pg_temp.seed_user(uid, 'player' || lpad(i::text, 2, '0') || '@demo.local',
+    perform pg_temp.seed_user(uid, 'player' || lpad(i::text, 2, '0') || '@demo.example',
       jsonb_build_object(
         'role', 'player',
         'name_ja', last_ja[i] || ' ' || first_ja[i],
@@ -113,7 +117,7 @@ begin
       eiken = case when i % 2 = 0 then '準1級' else '2級' end,
       bio_ja = 'アメリカの大学でテニスと勉強を両立したいです。得意なショットはフォアハンドです。',
       bio_en = 'I want to play college tennis in the U.S. while studying hard. My best shot is my forehand.',
-      video_urls = array['https://www.youtube.com/watch?v=demo' || i],
+      video_urls = array['https://example.com/videos/demo' || i],
       show_school = (i % 2 = 0),
       show_region = true,
       show_academics = (i % 5 <> 0),
@@ -143,12 +147,12 @@ end $$;
 -- player16（2029卒・未成年・承認済み）と player25（審査中）に保護者
 insert into public.guardian_invitations (id, player_id, guardian_email, token, status)
 values
-  ('40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000016', 'guardian16@demo.local', 'seed-token-guardian16', 'sent'),
-  ('40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000025', 'guardian25@demo.local', 'seed-token-guardian25', 'sent');
+  ('40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000016', 'guardian16@demo.example', 'seed-token-guardian16', 'sent'),
+  ('40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000025', 'guardian25@demo.example', 'seed-token-guardian25', 'sent');
 
-select pg_temp.seed_user('50000000-0000-0000-0000-000000000016', 'guardian16@demo.local',
+select pg_temp.seed_user('50000000-0000-0000-0000-000000000016', 'guardian16@demo.example',
   '{"role":"guardian","display_name":"井上 恵子","invite_token":"seed-token-guardian16","locale":"ja"}');
-select pg_temp.seed_user('50000000-0000-0000-0000-000000000025', 'guardian25@demo.local',
+select pg_temp.seed_user('50000000-0000-0000-0000-000000000025', 'guardian25@demo.example',
   '{"role":"guardian","display_name":"石川 浩","invite_token":"seed-token-guardian25","locale":"ja"}');
 
 insert into public.identity_documents (owner_id, storage_path, status, reviewed_at) values
@@ -230,11 +234,3 @@ insert into public.messages (conversation_id, sender_id, body, body_lang, transl
  '[English (mock translation)] Thank you! I plan to arrive in early August.', now() - interval '19 days'),
 ('70000000-0000-0000-0000-000000000004', '20000000-0000-0000-0000-000000000002', 'Hi Yamato, we would love to have you visit Great Lakes State University.', 'en',
  '[日本語訳（モック）] こんにちは、ヤマトさん。ぜひグレートレイクス州立大学を見学に来てください。', now() - interval '35 days');
-
--- ---------- モックメール（デモ用の例） ----------
-insert into public.mock_emails (to_email, subject, body, related_url) values
-('guardian16@demo.local', '【テニスリクルーティングSNS】保護者登録のお願い / Guardian invitation',
- '井上 莉子 さんが、あなたを保護者として登録しました。（seed で登録済み）', 'http://localhost:3000/guardian/invite/seed-token-guardian16');
-
--- ---------- ローカル開発ではモック受信箱を有効にする ----------
-update public.app_settings set value = 'true' where key = 'dev_mailbox_enabled';

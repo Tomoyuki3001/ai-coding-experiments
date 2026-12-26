@@ -1,7 +1,9 @@
 {
   "meta": {
     "title": "Japan–US Tennis Recruiting Network",
-    "description": "A portfolio SNS connecting Japanese junior tennis players with U.S. college recruiters"
+    "description": "A portfolio SNS connecting Japanese junior tennis players with U.S. college recruiters",
+    "banner": "Public demo with fictional data. Accounts are shared, so other visitors may be using them too.",
+    "footer": "All universities, people and events are fictional. Translation is mocked. The contact rule is simplified and is not compliance advice."
   },
   "nav": {
     "brand": "Court Bridge",
@@ -9,26 +11,17 @@
     "universities": "Universities",
     "events": "Events",
     "messages": "Messages",
-    "profile": "Profile",
-    "verification": "Verification",
     "search": "Search players",
     "watchlist": "Watchlist",
     "guardian": "Guardian",
-    "adminVerifications": "Reviews",
-    "adminSettings": "Rules",
-    "mailbox": "Mock mailbox",
     "logout": "Log out",
-    "login": "Log in",
-    "signup": "Sign up",
     "role": {
       "player": "Player",
       "guardian": "Guardian",
       "recruiter": "Recruiter",
       "admin": "Admin"
     },
-    "settings": "Settings",
-    "adminReports": "Reports",
-    "adminCommitments": "Commitments"
+    "tryDemo": "Try the demo"
   },
   "status": {
     "draft": "Not submitted",
@@ -38,24 +31,14 @@
     "rejected": "Rejected"
   },
   "errors": {
-    "invalid_credentials": "Incorrect email or password.",
-    "invalid_input": "Please check your input.",
-    "invalid_birth_date": "Please check your date of birth.",
-    "email_taken": "This email is already registered.",
-    "domain_mismatch": "Please use an official email address of the selected university.",
-    "invitation_invalid": "This invitation link is invalid or already used.",
-    "invitation_email_mismatch": "Please sign up with the invited email address.",
-    "weak_password": "Password must be at least 8 characters.",
-    "upload_failed": "Upload failed (PNG, JPEG, WebP or PDF up to 5 MB).",
-    "not_allowed": "This action is not allowed.",
+    "sign_in_failed": "Could not start the demo. Please try again in a moment.",
+    "not_allowed": "This isn't allowed by the app's rules or in the public demo.",
     "unknown": "Something went wrong. Please try again."
   },
   "top": {
     "headline": "Connecting Japanese tennis players with U.S. colleges.",
     "lead": "Recruiters discover players before visiting Japan, and players can showcase their own future. Minor protection and NCAA contact rules are enforced by design.",
     "goHome": "Go to home",
-    "asPlayer": "Join as a player",
-    "asRecruiter": "Join as a recruiter",
     "features": {
       "recruiters": {
         "title": "Search by criteria",
@@ -70,127 +53,42 @@
         "body": "Guardian approval, verified-recruiter-only contact and grade-based contact dates are enforced in the database."
       }
     },
-    "demoTitle": "Try the demo accounts",
-    "demoBody": "Demo accounts are available for players, guardians, recruiters and the admin.",
-    "demoLogin": "Log in with a demo account",
-    "mailbox": "Open the mock mailbox"
+    "tryDemo": "Try the demo",
+    "aboutTitle": "What is this?",
+    "aboutBody": "One of three apps that AI built in an experiment on how much the instructions matter. This one had a full requirements document and human checkpoints. For the public demo, sign-up, uploads, posts and free-text messages are turned off.",
+    "aboutLink": "Read the experiment and the code on GitHub"
   },
   "login": {
-    "title": "Log in",
-    "email": "Email",
-    "password": "Password",
-    "submit": "Log in",
-    "noAccount": "No account yet?",
-    "signup": "Sign up",
-    "demoTitle": "Demo accounts",
-    "demoPassword": "All passwords are password123 (local test values only).",
-    "demo": {
-      "player04": "Player, adult, contact open",
-      "player16": "Player, minor, before contact date (has guardian)",
-      "player30": "Player, documents not submitted",
-      "miller": "Verified recruiter",
-      "kim": "Unverified recruiter (under review)",
-      "guardian16": "Guardian of player16",
-      "admin": "Admin (reviewer)"
+    "title": "Choose who to be",
+    "sub": "No sign-up needed. Pick a role to see the app from that person's side.",
+    "submit": "Start",
+    "accounts": {
+      "coach": {
+        "name": "College coach (verified)",
+        "try": "Search players, then open Riko Inoue (class of 2029). You can't contact her until June 15, 2027. Class of 2027 players can be messaged."
+      },
+      "minor": {
+        "name": "Player, 16",
+        "try": "Write to a coach. You can write any time, but the coach can't reply until the contact date."
+      },
+      "guardian": {
+        "name": "Her guardian",
+        "try": "Read your child's conversations with coaches. You can only read, not write."
+      },
+      "adult": {
+        "name": "Player, 18",
+        "try": "Reply to a coach who can already contact you."
+      },
+      "unverified": {
+        "name": "College coach (not verified yet)",
+        "try": "You can search, but you can't message any player until your university affiliation is approved."
+      }
     }
-  },
-  "signup": {
-    "chooseTitle": "Sign up",
-    "chooseSub": "Choose your role.",
-    "player": "Player",
-    "playerBody": "Japanese tennis players from 9th grade to university. Build a profile and get discovered by U.S. colleges.",
-    "recruiter": "Recruiter / Coach",
-    "recruiterBody": "College tennis coaches. Sign up with your official university email.",
-    "guardianNote": "Guardians sign up from the invitation link sent by the player.",
-    "playerTitle": "Sign up as a player",
-    "playerSub": "After signing up, you will verify your identity.",
-    "nameJa": "Name (Japanese)",
-    "nameEn": "Name (English)",
-    "birthDate": "Date of birth",
-    "birthDateHelp": "If you are under 18, a guardian must register. Your date of birth is never shown publicly.",
-    "schoolLevel": "School",
-    "level": {
-      "junior_high": "Junior high school",
-      "high_school": "High school",
-      "university": "University"
-    },
-    "grade": "Grade",
-    "gradeN": "Year {n}",
-    "hsGradYear": "High school graduation year (university students only)",
-    "hsGradYearHelp": "For junior high and high school students it is calculated from your grade. It determines the contact date and cannot be changed later.",
-    "email": "Email",
-    "password": "Password (8+ characters)",
-    "playerFlowNote": "Sign up → submit ID → (guardian registration if under 18) → review → after approval you appear in recruiter searches.",
-    "submit": "Create account",
-    "recruiterTitle": "Sign up as a recruiter",
-    "recruiterSub": "Use your official university email address.",
-    "university": "University",
-    "officialEmail": "Official university email",
-    "officialEmailHelp": "Sign-up fails if the domain does not match the selected university.",
-    "displayName": "Display name",
-    "jobTitle": "Title",
-    "recruiterFlowNote": "Until your affiliation is approved you can search and use the watchlist. Messaging becomes available after approval."
-  },
-  "guardianInvite": {
-    "title": "Register as a guardian",
-    "sub": "{name} has invited you to register as their guardian.",
-    "alreadyAccepted": "This invitation has already been used. Please log in.",
-    "invalid": "This invitation link is invalid. Ask the player to resend it.",
-    "explain": "After signing up, submit your ID to proceed to review. Guardians can read messages between the player and recruiters (but cannot send).",
-    "email": "Email (invited address)",
-    "displayName": "Your name",
-    "password": "Password (8+ characters)",
-    "submit": "Register as guardian"
-  },
-  "onboarding": {
-    "uploadHelp": "PNG, JPEG, WebP or PDF (up to 5 MB). This is a mock, so any dummy image is fine.",
-    "upload": "Submit",
-    "title": "Verification status",
-    "recruiterSub": "Status of your university affiliation.",
-    "affiliation": "Affiliation",
-    "recruiterVerified": "You are verified. You can message players whose contact date has opened.",
-    "recruiterPending": "Under review. You cannot send messages until approved. Search and watchlist are available.",
-    "contactRuleTitle": "Contact date rule",
-    "contactRuleBody": "Following the NCAA D1 tennis summary, you can contact a player from June 15 two years before their graduation year (mid-11th grade in Japan). Before that date you cannot reply, even if the player wrote first.",
-    "playerSub": "Once approved, your profile appears in recruiter searches.",
-    "done": {
-      "invited": "Invitation sent to your guardian (delivered to the mock mailbox).",
-      "uploaded": "ID submitted."
-    },
-    "progress": "Progress",
-    "stepAccount": "Account",
-    "stepId": "Submit ID",
-    "stepGuardian": "Guardian",
-    "stepReview": "Review",
-    "stepApproved": "Approved",
-    "notNeeded": "not needed",
-    "explain": {
-      "draft": "Please submit your ID.",
-      "pending_guardian": "Because you are under 18, we are waiting for your guardian to register and submit their ID.",
-      "under_review": "Under review. Please wait for approval.",
-      "approved": "Approved. You now appear in recruiter searches.",
-      "rejected": "We could not verify your document. Please submit it again."
-    },
-    "contactOpenAlready": "Recruiters can already contact you (since {date}).",
-    "contactOpenFuture": "Recruiters can contact or reply to you from {date}. Until then, you can still write to recruiters yourself.",
-    "idTitle": "Submit your ID",
-    "idBody": "Upload an image of your student ID or similar document.",
-    "guardianTitle": "Guardian registration",
-    "guardianBody": "Because you are under 18, a guardian must register. We will send an invitation to their email.",
-    "guardianLinked": "Linked",
-    "invitationSent": "Invitation sent",
-    "guardianEmail": "Guardian's email",
-    "sendInvite": "Send invitation",
-    "resendInvite": "Resend invitation",
-    "mockMailNote": "Email is mocked. The invitation appears in the mock mailbox (/dev/mailbox).",
-    "guardianVisibility": "Your guardian can read messages between you and recruiters. Unlinking at age 18 is planned (design only)."
   },
   "guardian": {
     "title": "Guardian dashboard",
     "sub": "Check your child's review status and conversations with recruiters.",
-    "uploaded": "ID submitted.",
     "yourId": "Your ID",
-    "idBody": "Please submit your own ID. Your child's registration then moves to review.",
     "contactOpen": "Recruiter contact opens: {date}",
     "conversations": "Conversations with recruiters",
     "noConversations": "No conversations yet.",
@@ -200,73 +98,7 @@
     "digestBody": "A weekly (or daily) summary and an instant alert when a new recruiter makes first contact are planned.",
     "back": "Back to dashboard",
     "conversationTitle": "Conversation (read-only)",
-    "readOnly": "Guardians can read but cannot send messages.",
-    "reported": "Report submitted."
-  },
-  "admin": {
-    "verificationsTitle": "Review queue",
-    "verificationsSub": "Identity checks are mocked. Approve or reject as if you had checked the documents.",
-    "saved": "Saved.",
-    "playersUnderReview": "Players under review",
-    "none": "None.",
-    "minor": "Minor",
-    "birthDate": "Date of birth",
-    "gradYear": "Graduation year",
-    "playerDoc": "Player ID",
-    "guardianDoc": "Guardian ID",
-    "approve": "Approve",
-    "reject": "Reject",
-    "recruitersUnderReview": "Recruiters under review",
-    "domainOk": "Domain matches",
-    "domainNg": "Domain mismatch",
-    "waiting": "Players waiting for documents or guardian",
-    "waitingNote": "Not yet reviewable (as of {now}).",
-    "noDoc": "Not submitted",
-    "openDoc": "Open document",
-    "seedDoc": "(seed dummy document: no file)",
-    "settingsTitle": "Rule settings",
-    "settingsSub": "Adjust values to follow rule changes without code changes.",
-    "ruleTitle": "Contact date rule",
-    "ruleBody": "Contact date = month M, day D of the year (graduation year − N). RLS reads this value to allow or deny messages.",
-    "yearsBefore": "Years before graduation (N)",
-    "month": "Month (M)",
-    "day": "Day (D)",
-    "save": "Save",
-    "ruleExample": "Example: graduation year {year} → contact opens {date}",
-    "adultAge": "Age of majority",
-    "adultAgeBody": "Players under {age} are treated as minors and need a guardian.",
-    "reportsTitle": "Reports",
-    "reportsSub": "Reports from users. Mark them resolved or dismissed.",
-    "reportStatus": {
-      "open": "Open",
-      "resolved": "Resolved",
-      "dismissed": "Dismissed"
-    },
-    "reportTarget": {
-      "profile": "Profile",
-      "post": "Post",
-      "message": "Message"
-    },
-    "reportAction": {
-      "resolved": "Mark resolved",
-      "dismissed": "Dismiss"
-    },
-    "commitmentsTitle": "Commitments",
-    "commitmentsSub": "Record a player's official commitment (e.g. a signed scholarship agreement). Verification is mocked.",
-    "commitmentNew": "Record a commitment",
-    "commitmentPlayer": "Player (approved, not committed)",
-    "commitmentUniversity": "University",
-    "commitmentSignedOn": "Signed on",
-    "commitmentRegister": "Record",
-    "commitmentNote": "Once recorded, recruiters from other universities cannot start, send or reply to conversations with this player (denied by RLS). The player can still send messages, and the committed university can keep talking.",
-    "commitmentList": "Committed players",
-    "commitmentClear": "Remove"
-  },
-  "mailbox": {
-    "title": "Mock mailbox",
-    "sub": "Emails sent by the app are not delivered; they appear here.",
-    "devOnly": "Development only (shown only when dev_mailbox_enabled is true in app_settings).",
-    "empty": "No emails."
+    "readOnly": "Guardians can read but cannot send messages."
   },
   "messages": {
     "empty": "No messages yet.",
@@ -280,12 +112,11 @@
     "noConversations": "No conversations yet.",
     "back": "All messages",
     "playerBeforeOpen": "Recruiters can reply from {date}.",
-    "placeholder": "Write a message (Japanese or English)",
     "cannotSend": "You cannot send in this conversation now",
-    "translationNote": "Translated to the other language on send (mock).",
+    "translationNote": "The translation is a mock.",
     "send": "Send",
-    "reported": "Report submitted.",
-    "playerCommittedOther": "Because you have committed to another university, recruiters from this university can no longer send you new messages. You can still send messages."
+    "playerCommittedOther": "Because you have committed to another university, recruiters from this university can no longer send you new messages. You can still send messages.",
+    "choosePhrase": "Choose a message (preset in this demo)"
   },
   "contact": {
     "title": "Contact",
@@ -355,7 +186,6 @@
     "eiken": "Eiken",
     "results": "Results",
     "videos": "Videos",
-    "notePlaceholder": "Note (optional)",
     "watch": "Save to watchlist",
     "unwatch": "Remove from watchlist",
     "events": "Upcoming events",
@@ -364,11 +194,6 @@
   "home": {
     "title": "Home",
     "sub": "Updates from people you follow",
-    "reported": "Report submitted.",
-    "placeholder": "Share an update (results, practice, ...)",
-    "videoPlaceholder": "Video URL (optional, https)",
-    "post": "Post",
-    "cannotPost": "You can post once your account is approved.",
     "tab": {
       "following": "Following",
       "all": "All"
@@ -378,56 +203,11 @@
     "toSearch": "Go to search",
     "discover": "Discover",
     "findUniversities": "Browse universities",
-    "findEvents": "Showcase events",
-    "editProfile": "Complete your profile"
+    "findEvents": "Showcase events"
   },
   "social": {
-    "follow": "Follow",
-    "following": "Following",
     "followers": "{n} followers",
-    "posts": "Posts",
-    "delete": "Delete",
-    "reportMenu": "Report / Block",
-    "reportReason": "Reason for the report",
-    "report": "Report",
-    "block": "Block this person",
-    "blockNote": "Blocking hides each other's profiles and posts and stops messages.",
-    "reported": "Report submitted.",
-    "editProfile": "Edit profile"
-  },
-  "myProfile": {
-    "title": "Edit profile",
-    "sub": "This is what recruiters see in search.",
-    "saved": "Saved.",
-    "preview": "View public profile (as recruiters see it)",
-    "notPublic": "Your profile is not public until approved.",
-    "basic": "Basic information",
-    "nameJa": "Name (Japanese)",
-    "nameEn": "Name (English)",
-    "schoolName": "School",
-    "region": "Region (prefecture)",
-    "lockedFields": "Graduation year ({year}) and date of birth ({birth}) cannot be changed because they determine the contact date and minor status.",
-    "gpa": "GPA (4.0 scale)",
-    "bioVideos": "Bio & videos",
-    "bioJa": "Bio (Japanese)",
-    "bioEn": "Bio (English)",
-    "videosHelp": "One https URL per line, up to 5 (e.g. YouTube).",
-    "visibility": "Privacy",
-    "visibilityBody": "Only checked items are shown to recruiters and other users.",
-    "vis": {
-      "show_school": "Show school name",
-      "show_region": "Show region",
-      "show_academics": "Show academics (GPA)",
-      "show_birth_year": "Show birth year"
-    },
-    "alwaysHidden": "Date of birth and email are never shown.",
-    "save": "Save",
-    "delete": "Delete",
-    "tournament": "Tournament",
-    "heldOn": "Date",
-    "category": "Category",
-    "result": "Result",
-    "addResult": "Add result"
+    "posts": "Posts"
   },
   "universities": {
     "title": "Universities",
@@ -437,72 +217,28 @@
     "filter": "Filter",
     "followingBadge": "Following",
     "followers": "{n} players following",
-    "follow": "Follow this university",
-    "edit": "Edit university page",
-    "saved": "Saved.",
     "rosterNeeds": "Looking for:",
     "coaches": "Coaches & recruiters",
     "message": "Message",
-    "messageNote": "You can write any time. Coaches can reply only after your contact date.",
-    "editNotAllowed": "Only verified recruiters of this university can edit this page.",
-    "descriptionEn": "Description (English)",
-    "descriptionJa": "Description (Japanese)",
-    "website": "Website",
-    "save": "Save"
+    "messageNote": "You can write any time. Coaches can reply only after your contact date."
   },
   "events": {
     "title": "Showcase events",
     "sub": "Events from any organizer are listed the same way. See participating players before you travel.",
     "participants": "{n} players attending",
-    "create": "Add an event",
-    "createNote": "Verified recruiters and admins can add events. Registration and operations are out of scope.",
-    "eventTitle": "Event name",
     "organizer": "Organizer",
-    "startsAt": "Starts",
-    "endsAt": "Ends",
-    "venue": "Venue",
-    "city": "City",
-    "descriptionJa": "Description (Japanese)",
-    "descriptionEn": "Description (English)",
-    "jstNote": "Enter times in Japan Standard Time.",
-    "createSubmit": "Add event",
     "back": "All events",
-    "join": "I'm attending",
-    "leave": "Cancel attendance",
-    "joinNote": "Attendance is shown on your profile. Register with the organizer directly.",
-    "joinNeedsApproval": "You can mark attendance once approved.",
     "participantList": "Attending players ({n})",
     "recruiterNote": "Review attending players before your trip and mark them as interested. They also appear on your watchlist page.",
     "interested": "Interested",
-    "markInterested": "Interested"
+    "joined": "Attending"
   },
   "watchlist": {
     "title": "Watchlist",
     "sub": "Players are not notified when you save them.",
-    "saved": "Note saved.",
     "empty": "No saved players yet. Save players from search.",
-    "note": "Note",
-    "saveNote": "Save note",
     "remove": "Remove",
     "fromEvents": "Players marked interested at events",
     "emptyEvents": "None yet."
-  },
-  "settings": {
-    "title": "Settings",
-    "saved": "Saved.",
-    "blockedDone": "Blocked. You can no longer see each other's profiles or posts, or exchange messages.",
-    "language": "Display language",
-    "languageBody": "You can switch any time at the top right. This language is also used for the guardian digest (design only).",
-    "save": "Save",
-    "guardian": "Guardian",
-    "noGuardian": "No guardian linked.",
-    "linked": "Linked",
-    "guardianNotice": "Your guardian can read your messages with recruiters, and will receive periodic summaries (university, count and summary — not the full text).",
-    "designOnly": "Design only",
-    "unlinkAt18": "Unlinking your guardian at 18 is planned.",
-    "blocks": "Blocked users",
-    "blocksBody": "Unblock to see each other again.",
-    "noBlocks": "You have not blocked anyone.",
-    "unblock": "Unblock"
   }
 }

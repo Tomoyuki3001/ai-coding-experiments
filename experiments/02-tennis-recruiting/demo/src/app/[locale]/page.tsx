@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { btn, btnSecondary, Card } from "@/components/ui";
+import { Card } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { getSession, homePathFor } from "@/lib/session";
+
+const REPO_URL = "https://github.com/Tomoyuki3001/ai-coding-experiments/tree/main/experiments/02-tennis-recruiting";
 
 export default async function TopPage() {
   const t = await getTranslations("top");
@@ -19,14 +21,9 @@ export default async function TopPage() {
               {t("goHome")}
             </Link>
           ) : (
-            <>
-              <Link href="/signup/player" className="rounded-md bg-white px-5 py-2.5 font-medium text-brand">
-                {t("asPlayer")}
-              </Link>
-              <Link href="/signup/recruiter" className="rounded-md border border-white px-5 py-2.5 font-medium">
-                {t("asRecruiter")}
-              </Link>
-            </>
+            <Link href="/login" className="rounded-md bg-white px-5 py-2.5 font-medium text-brand">
+              {t("tryDemo")}
+            </Link>
           )}
         </div>
       </section>
@@ -40,20 +37,11 @@ export default async function TopPage() {
         ))}
       </section>
 
-      {!profile ? (
-        <Card>
-          <h2 className="font-semibold">{t("demoTitle")}</h2>
-          <p className="mt-1 text-sm text-gray-600">{t("demoBody")}</p>
-          <div className="mt-4 flex gap-3">
-            <Link href="/login" className={btn}>
-              {t("demoLogin")}
-            </Link>
-            <Link href="/dev/mailbox" className={btnSecondary}>
-              {t("mailbox")}
-            </Link>
-          </div>
-        </Card>
-      ) : null}
+      <Card>
+        <h2 className="font-semibold">{t("aboutTitle")}</h2>
+        <p className="mt-2 text-sm text-gray-600">{t("aboutBody")}</p>
+        <a href={REPO_URL} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-brand underline">{t("aboutLink")}</a>
+      </Card>
     </div>
   );
 }

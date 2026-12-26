@@ -1,15 +1,14 @@
 import { getTranslations } from "next-intl/server";
-import { removeFromWatchlist, updateWatchNote } from "@/app/[locale]/social-actions";
+import { removeFromWatchlist } from "@/app/[locale]/players/actions";
 import { CommitmentBadge } from "@/components/CommitmentBadge";
 import { ContactBadge } from "@/components/ContactBadge";
-import { Alert, btnDanger, btnSecondary, Card, input, PageTitle } from "@/components/ui";
+import { btnDanger, Card, PageTitle } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { contactStateForList } from "@/lib/contact";
 import { requireSession } from "@/lib/session";
 
-export default async function WatchlistPage({ params, searchParams }: PageProps<"/[locale]/watchlist">) {
+export default async function WatchlistPage({ params }: PageProps<"/[locale]/watchlist">) {
   const { locale } = await params;
-  const { done } = await searchParams;
   const { supabase, recruiter } = await requireSession(locale, ["recruiter"]);
   const t = await getTranslations("watchlist");
   const verified = recruiter?.verification_status === "approved";
@@ -33,7 +32,6 @@ export default async function WatchlistPage({ params, searchParams }: PageProps<
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <PageTitle sub={t("sub")}>{t("title")}</PageTitle>
-      {done ? <Alert tone="success">{t("saved")}</Alert> : null}
       <Card>
         {(items ?? []).length === 0 ? <p className="text-sm text-gray-500">{t("empty")}</p> : null}
         <ul className="divide-y divide-gray-100">
@@ -52,13 +50,8 @@ export default async function WatchlistPage({ params, searchParams }: PageProps<
                     <CommitmentBadge locale={locale} player={p} />
                   </div>
                 </div>
-                <div className="flex flex-col gap-2 sm:flex-row">
-                  <form action={updateWatchNote} className="flex flex-1 gap-2">
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="player_id" value={i.player_id} />
-                    <input className={input} name="note" defaultValue={i.note ?? ""} placeholder={t("note")} />
-                    <button className={btnSecondary}>{t("saveNote")}</button>
-                  </form>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm text-gray-600">{i.note ? `📝 ${i.note}` : ""}</p>
                   <form action={removeFromWatchlist}>
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="player_id" value={i.player_id} />

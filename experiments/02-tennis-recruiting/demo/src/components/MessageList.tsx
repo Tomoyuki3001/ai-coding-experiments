@@ -1,5 +1,4 @@
 import { getFormatter, getTranslations } from "next-intl/server";
-import { ReportMenu } from "./ReportMenu";
 
 export type MessageView = {
   id: string;
@@ -16,13 +15,11 @@ export async function MessageList({
   names,
   selfId,
   viewerLocale,
-  reportReturnTo,
 }: {
   messages: MessageView[];
   names: Record<string, string>;
   selfId: string | null;
   viewerLocale: string;
-  reportReturnTo?: string;
 }) {
   const t = await getTranslations("messages");
   const format = await getFormatter();
@@ -45,11 +42,6 @@ export async function MessageList({
                   <summary className="cursor-pointer">{t("showOriginal")}</summary>
                   <p className="mt-1 whitespace-pre-wrap">{m.body}</p>
                 </details>
-              ) : null}
-              {!mine && reportReturnTo ? (
-                <div className="mt-1">
-                  <ReportMenu locale={viewerLocale} targetType="message" targetId={m.id} returnTo={reportReturnTo} />
-                </div>
               ) : null}
             </div>
           </li>
