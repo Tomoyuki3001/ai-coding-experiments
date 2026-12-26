@@ -51,4 +51,6 @@ experiments/02-tennis-recruiting/
 
 公開デモは https://court-bridge-demo.vercel.app で試せます。A をもとに、誰でも使えるよう書き込みを絞ったもので、コードは [demo/](./demo/) にあります。
 
+結果をまとめた英語の記事は [Medium](https://medium.com/@tmyk3001/i-had-ai-build-the-same-app-three-ways-the-requirements-doc-mattered-more-than-my-approvals-4e321012f1f8) で読めます。
+
 アプリは `apps/` に取り込みました。会話ログは、メールアドレスや名前、パソコン内のパスが多く含まれるため、そのままでは公開しません。
