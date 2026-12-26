@@ -28,7 +28,7 @@ AIコーディングエージェントに同じアプリを作らせ、**指示�
 - 要件の項目をすべて満たしていても、抜け道が残ることがあった（B）
 - 各条件1回ずつの結果なので、一般的な法則とは言えない
 
-詳細は [比較レポート](./experiments/02-tennis-recruiting/docs/03-comparison.md) を参照してください。
+詳細は [比較レポート](./experiments/02-tennis-recruiting/docs/03-comparison.md) を参照してください。A をもとにした[公開デモ](https://court-bridge-demo.vercel.app)も試せます。
 
 ## ディレクトリ構成
 

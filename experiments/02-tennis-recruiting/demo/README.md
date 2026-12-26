@@ -1,5 +1,7 @@
 # 公開デモ — Court Bridge
 
+**https://court-bridge-demo.vercel.app**
+
 実験02で条件A（要件定義＋人のチェック）の AI が作ったアプリを、誰でも試せる形にしたものです。
 実験の記録は [`../apps/a-human-check`](../apps/a-human-check) にあり、そちらは手を加えていません。
 
@@ -50,8 +52,10 @@ DB は Supabase（無料プラン）、画面は Vercel に置きます。
    ```powershell
    npx supabase login
    npx supabase link --project-ref <プロジェクトのID>
-   npx supabase db push --include-seed
+   npx supabase db push --remote --include-seed
    ```
+
+   `--remote` がないと、公開先ではなくローカルの DB に反映される
 
 3. 管理画面の Authentication の設定で、**新規登録を無効**にする。DB でも止めているので、二重の守りになる
 
