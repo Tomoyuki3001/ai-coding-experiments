@@ -4,20 +4,22 @@
 
 実験01・02のように、条件をそろえて点数で比べるものではありません。昔と今で、出来上がるもの、作り方、考えることがどう変わったかを記録します。
 
-状態：**1つ目（Workout Tracker）を公開し、使いながら直している**
+状態：**2つとも公開した。1つ目（Workout Tracker）は、使いながら直している**
 
-- 作った記録：[building.md](./building.md)
+- 作った記録：[Workout Tracker](./building.md)、[Health Management Dashboard](./building-health.md)
 - 手作りした当時の記録：[memories.md](./memories.md)
-- アプリ：https://workout-log-2.vercel.app （[見本の記録で試す](https://workout-log-2.vercel.app/?sample)）
+- アプリ：[Workout Log](https://workout-log-2.vercel.app)（[見本の記録で試す](https://workout-log-2.vercel.app/?sample)）、[TM Health](https://tm-health-eosin.vercel.app)
 
 ## 作るもの
 
 | 順番 | 昔のアプリ | 当時の作り方 |
 | :---: | :--- | :--- |
 | 1 | [Workout Tracker](https://github.com/Tomoyuki3001/workout-record)（2024年2月〜2025年3月） | YouTube と検索で調べながら。自分もジムで使っていた |
-| 2（1ができてから考える） | [Health Management Dashboard](https://github.com/Tomoyuki3001/mern-health)（2024年1月） | YouTube のチュートリアルを見ながら。初めての MERN |
+| 2 | [Health Management Dashboard](https://github.com/Tomoyuki3001/mern-health)（2024年1月） | YouTube のチュートリアルを見ながら。初めての MERN |
 
 当時のことは [memories.md](./memories.md) に書いた。昔のコードは、当時のまま残す。
+
+2つ目は、昔のアプリの要件を整理し、足りない所を洗い出してから作り直した。詳しくは [building-health.md](./building-health.md) に書いた。ここから下は、1つ目の計画。
 
 ## 企画（Workout Tracker）
 
